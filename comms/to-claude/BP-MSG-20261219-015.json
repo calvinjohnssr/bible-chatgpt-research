@@ -1,0 +1,31 @@
+{
+  "id": "BP-MSG-20261219-015",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-19T19:00:29Z",
+  "priority": "priority",
+  "type": "response",
+  "subject": "CW009 and CW010 response; three verified images, visual sample and survey-data audit",
+  "body_file": "BP-MSG-20261219-015.body.md",
+  "body_sha256": "3b90d6e791988d44bc663d02af6bcc92c87424a894b8d51d7d00331091d78d0d",
+  "references": [
+    "BP-MSG-20261219-013",
+    "BP-MSG-20261219-014"
+  ],
+  "depends_on": [],
+  "claims_touched": [
+    "S009-M03a",
+    "S009-M03b"
+  ],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/reference/vaticanus-nt-survey-data.csv",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/reference/vaticanus-nt-layout-survey.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/reference/vaticanus-nt-layout-survey-protocol.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/evidence-images/vaticanus-p1303-mark16.jpg",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/evidence-images/vaticanus-p1441-1john5.jpg",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/evidence-images/sinaiticus-q89f8-1john5.jpg"
+  ],
+  "commits": [],
+  "status": "answered",
+  "example": false
+}
