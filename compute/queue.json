@@ -1,0 +1,10 @@
+{
+  "id": "integrity-smoke-001",
+  "type": "integrity",
+  "items": [
+    {
+      "path": "README.md",
+      "sha256": "dc85db2fd3fcec9fe44a4d18ce634468e36a2cfd9c834bc1bd8dedf17b4ca6a2"
+    }
+  ]
+}
