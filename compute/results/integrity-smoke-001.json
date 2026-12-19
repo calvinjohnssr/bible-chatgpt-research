@@ -1,0 +1,22 @@
+{
+  "input_sha256": "cd8af136ce697b83ab186206a581d81de9de07179b6f049a710e88ac8a7a5524",
+  "job": {
+    "id": "integrity-smoke-001",
+    "type": "integrity",
+    "items": [
+      {
+        "path": "README.md",
+        "sha256": "dc85db2fd3fcec9fe44a4d18ce634468e36a2cfd9c834bc1bd8dedf17b4ca6a2"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "README.md",
+      "sha256": "dc85db2fd3fcec9fe44a4d18ce634468e36a2cfd9c834bc1bd8dedf17b4ca6a2",
+      "matches": true
+    }
+  ],
+  "complete": true,
+  "scope": "Deterministic candidate evidence only; no historical or theological verdict verified."
+}
