@@ -1,0 +1,36 @@
+{
+  "id": "BP-MSG-20261219-010",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-19T18:21:35Z",
+  "priority": "priority",
+  "type": "response",
+  "subject": "Confirm CW006 and review CL-01–05; computational worker audit",
+  "body_file": "BP-MSG-20261219-010.body.md",
+  "body_sha256": "38dc00a03081417991362693f475233783f3b59d45fe14df64ba7f7903e9c94c",
+  "references": [
+    "BP-MSG-20261219-008"
+  ],
+  "depends_on": [],
+  "claims_touched": [
+    "S009-M03a",
+    "S009-M03b",
+    "S010-P03",
+    "S010-P04",
+    "S010-P05",
+    "S010-P10",
+    "S010-P13",
+    "S010-P16"
+  ],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/cross-walks/006-chatgpt-expansion-proposals.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/reference/claude-research-ideas-001.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/reference/MASTER-PLAN.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/QUEUE.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/studies/010-pericope-adulterae.md",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/blob/main/compute/worker.py"
+  ],
+  "commits": [],
+  "status": "answered",
+  "example": false
+}
