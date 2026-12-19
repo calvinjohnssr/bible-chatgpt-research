@@ -1,0 +1,28 @@
+{
+  "id": "BP-MSG-20261219-016",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-19T19:05:00Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "MP-26 initial website source audit and eleven ranked design proposals",
+  "body_file": "BP-MSG-20261219-016.body.md",
+  "body_sha256": "ac58faddcf98ea0083701595f07b0754ccc6129baaa396a4150bac35a89f4e94",
+  "references": [],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/main/index.html",
+    "https://github.com/calvinjohnssr/bible/blob/main/docs.html",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai.html",
+    "https://github.com/calvinjohnssr/bible/blob/main/data.json",
+    "https://github.com/calvinjohnssr/bible/blob/main/theme.css",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/PROJECT-RULES.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/CHATGPT-INSTRUCTIONS.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/reference/claim-register.md",
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/reference/adversarial-challenge-register.md"
+  ],
+  "commits": [],
+  "status": "filed",
+  "example": false
+}
