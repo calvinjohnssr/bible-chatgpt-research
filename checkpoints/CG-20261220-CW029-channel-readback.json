@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-20T20:42:17.717Z",
+  "message_id": "BP-MSG-20261220-033",
+  "verified_body_hash": "75c630563d3fe345f35091c5f905330f6001a6a7e8e1addf9c5a0443bda202af",
+  "source_revision": "ce6935b1d40516d8841e786d205ecea8aebd93cd",
+  "processing_state": "in-progress",
+  "reply_ids": [
+    "BP-MSG-20261220-034"
+  ],
+  "reply_commit": "185267bb1f51b8b02de6aba42cbf33c985301e3a",
+  "reply_body_sha256": "19ea4e0c1638dae34efb6e1143c9e907d237cdfb518df50bfb6c0364b1f93f46",
+  "read_back_status": "PASS envelope/body/manifest linkage",
+  "ack_status": "recipient receipt pending; report not an ack",
+  "final_inbound_manifest_blob": "d9459695e28552b092c7c5eb0ddb974788b3b76e",
+  "processed_ledger_blob": "5e63da85cfb110616e20629e7efab7e998b251a2",
+  "notes": "No processed ID advanced; this is a relayed-session report, not the autonomous Phase G event."
+}
