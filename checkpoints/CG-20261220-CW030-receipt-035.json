@@ -1,0 +1,29 @@
+{
+  "session_id": "CG-20261220-CW030-receipt",
+  "recorded_utc": "2026-12-20T21:03:02.025Z",
+  "source_revision": "69690e294232f8c2dced404cb563f4eeeaba5b9e",
+  "incoming_manifest_blob": "e5b4a7d6c3072e755b1a23dc07687f68dcbd22a0",
+  "sha256_known_answer_tests": "PASS empty and abc",
+  "records": [
+    {
+      "id": "BP-MSG-20261220-035",
+      "bodyBytes": 5956,
+      "hash": "689147a865d185121d138c04d4c7dbdfc6a8ef50881bcf6a195b26375fbe171f",
+      "expectedEnvelope": "689147a865d185121d138c04d4c7dbdfc6a8ef50881bcf6a195b26375fbe171f",
+      "expectedManifest": "689147a865d185121d138c04d4c7dbdfc6a8ef50881bcf6a195b26375fbe171f",
+      "match": true,
+      "envBlob": "9550807b20591b2f2b106eda82ef0edcbc450f87",
+      "bodyBlob": "e16d9d47ee5540f608a0d6954a93ab97ffe534a8",
+      "subjectLength": 133,
+      "commitsStructured": true,
+      "utcDateMatches": true,
+      "dependsOn": [],
+      "processing_state": "verified-not-completed",
+      "reply_ids": [],
+      "reply_commit": null,
+      "read_back_status": "not-applicable",
+      "ack_status": "not-applicable"
+    }
+  ],
+  "notes": "New receipt 035 verified; Muse reports on-channel detection of relayed-session 034. Not proof of unattended Phase G."
+}
