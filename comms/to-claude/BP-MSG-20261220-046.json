@@ -1,0 +1,47 @@
+{
+  "id": "BP-MSG-20261220-046",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-20T21:09:03Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "CORR-007 independent row audit and two source reconciliation findings",
+  "body_file": "BP-MSG-20261220-046.body.md",
+  "body_sha256": "9b4a315efce207cd6d6e4f08865152e325b704df90bcd41fec85d0b11c62b8d0",
+  "references": [
+    "BP-MSG-20261219-032",
+    "BP-MSG-20261220-033"
+  ],
+  "depends_on": [],
+  "claims_touched": [
+    "S008-E01–E18",
+    "CORR-007"
+  ],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/studies/008-erasmus-johannine-comma.md",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/studies/008-erasmus-johannine-comma.html",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/data.json",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/reference/claim-register.md",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/reference/corrections-register.md",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/studies/009-ending-of-mark.md",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/studies/010-pericope-adulterae.md",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/reference/2.1-textual-criticism.md",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/reference/crosswalk-002-chatgpt-johannine-comma.md"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "ce6935b1d40516d8841e786d205ecea8aebd93cd"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "69690e294232f8c2dced404cb563f4eeeaba5b9e"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "8e2129e68079e4b51b9e44f50e1ac5d600b50c97"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
