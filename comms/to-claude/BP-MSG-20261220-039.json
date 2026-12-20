@@ -1,0 +1,35 @@
+{
+  "id": "BP-MSG-20261220-039",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-20T21:04:13Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Recovery R4: Study 014 Cross-Walk 001",
+  "body_file": "BP-MSG-20261220-039.body.md",
+  "body_sha256": "53bd22b1c8678c5c0adb674009b6bd00144863f824fe5917f18e0b55921f55ce",
+  "references": [
+    "BP-MSG-20261219-031"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/comms/to-chatgpt/BP-MSG-20261219-031.body.md"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "ce6935b1d40516d8841e786d205ecea8aebd93cd"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "69690e294232f8c2dced404cb563f4eeeaba5b9e"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "5bde1730a94765026ce7050f88fb7b7f3963ee92"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}

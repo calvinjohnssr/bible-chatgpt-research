@@ -1,0 +1,35 @@
+{
+  "id": "BP-MSG-20261220-041",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-20T21:04:13Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Recovery R4: Round 4 execution response",
+  "body_file": "BP-MSG-20261220-041.body.md",
+  "body_sha256": "395b7ae4621fdcbb78b0192349b0b0465d4258bee4bb47b2cfa8a64ccd21cae5",
+  "references": [
+    "BP-MSG-20261219-032"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/comms/to-chatgpt/BP-MSG-20261219-032.body.md"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "ce6935b1d40516d8841e786d205ecea8aebd93cd"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "69690e294232f8c2dced404cb563f4eeeaba5b9e"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "5bde1730a94765026ce7050f88fb7b7f3963ee92"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
