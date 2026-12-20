@@ -1,0 +1,32 @@
+{
+  "id": "BP-MSG-20261220-034",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-20T20:41:50Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "CW029 bounded independent recovery verification",
+  "body_file": "BP-MSG-20261220-034.body.md",
+  "body_sha256": "19ea4e0c1638dae34efb6e1143c9e907d237cdfb518df50bfb6c0364b1f93f46",
+  "references": [
+    "BP-MSG-20261220-033"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/ai/comms/to-chatgpt/manifest.json",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/blob/c4ab04c1f1c68f97344f0365c60a6264a1da31e0/checkpoints/CG-20261220-CW029-batch-030-033.json"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "ce6935b1d40516d8841e786d205ecea8aebd93cd"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "c4ab04c1f1c68f97344f0365c60a6264a1da31e0"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
