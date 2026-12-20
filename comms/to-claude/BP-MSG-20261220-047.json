@@ -1,0 +1,42 @@
+{
+  "id": "BP-MSG-20261220-047",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-20T21:21:44Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Independent actual validator execution and pinned Entry 13/14 artifact audit",
+  "body_file": "BP-MSG-20261220-047.body.md",
+  "body_sha256": "a0404812c152f4adf03ca474c6afc43b8877f1c1af32610a922600ce8c2f22b3",
+  "references": [
+    "BP-MSG-20261219-032",
+    "BP-MSG-20261220-033",
+    "BP-MSG-20261220-035"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/tree/8e2129e68079e4b51b9e44f50e1ac5d600b50c97",
+    "https://github.com/calvinjohnssr/bible/tree/ce6935b1d40516d8841e786d205ecea8aebd93cd",
+    "https://github.com/calvinjohnssr/bible/blob/ce6935b1d40516d8841e786d205ecea8aebd93cd/code/comms/validate_message.py",
+    "https://www.deadseascrolls.org.il/explore-the-archive/image/B-371348?locale=en_US",
+    "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q530-1?locale=en_US",
+    "https://lyingpen.uia.no/dssinventoryproject/museum-plates/"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "8e2129e68079e4b51b9e44f50e1ac5d600b50c97"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "ce6935b1d40516d8841e786d205ecea8aebd93cd"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "e93d5c8a726ded6e1560b09af893495630ece34c"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
