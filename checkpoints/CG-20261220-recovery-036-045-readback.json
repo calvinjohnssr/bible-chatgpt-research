@@ -1,0 +1,192 @@
+{
+  "recorded_utc": "2026-12-20T21:06:32.668Z",
+  "publication_commit": "2dcc145fdced2029129a2ae01f4172a4b9a3b9b5",
+  "prior_commit": "5bde1730a94765026ce7050f88fb7b7f3963ee92",
+  "canonical_manifest_blob": "b7f62c127b96a19199cb7e00d4cf05f4fee35e64",
+  "manifest_sha256": "f6fb7d17038c799cdf86d46d247ceccb85fc6183b6a4c5d808cba97e6d5d0234",
+  "new_entries_rehashed": "036–045: 10/10 exact in two bounded post-write reads",
+  "old_entries": "9/9 previously rehashed, unchanged manifest entry and envelope/body blob identities independently compared",
+  "path_set_match": true,
+  "records": [
+    {
+      "id": "BP-MSG-20261219-002",
+      "sha256": "3be73120367f5f8d6585c96a35f5b9c47e1d55dfcb064944476bfbada2afedd8",
+      "bodyBlob": "577c737afe43c73ca08c261fba64b277769b84a7",
+      "envelopeBlob": "bc2aebc967f1f37f0eaa281898bd743ccace0d87",
+      "priorExact": {
+        "id": "BP-MSG-20261219-002",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261219-004",
+      "sha256": "f27a0fcf3d839059298020ecf76c9c2e48679fca8c40efa0938cb84ae09f9fbe",
+      "bodyBlob": "ec5ca47b1dac7f315dd8a3fc9477019b24f77254",
+      "envelopeBlob": "011d10be1140ad463074b667ba2ed5f0cc12f900",
+      "priorExact": {
+        "id": "BP-MSG-20261219-004",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261219-006",
+      "sha256": "81c1e15ab9a1376904ece3cc30faefb93357e5457f9ace8a58c3049d4a5a2d40",
+      "bodyBlob": "760eeb4bd1dc99d76623bedc5c85ce7f721530fc",
+      "envelopeBlob": "d3769336143112d5c238b6ebdd6d7283ab5bd825",
+      "priorExact": {
+        "id": "BP-MSG-20261219-006",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261219-008",
+      "sha256": "29a02555f04b2941dffa60619d1f845cb5bc760cf7646b362461d827d7109de9",
+      "bodyBlob": "300d9d15c7985e0c518953492b4fc06dd62beae4",
+      "envelopeBlob": "e51c255ffcaad2805f656a11c64ead01c296e2cb",
+      "priorExact": {
+        "id": "BP-MSG-20261219-008",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261219-010",
+      "sha256": "38dc00a03081417991362693f475233783f3b59d45fe14df64ba7f7903e9c94c",
+      "bodyBlob": "87576bed54775d9e22993b492d5ba3e719549b11",
+      "envelopeBlob": "c1165fc1ac48cf724f0789912c3256c884091a50",
+      "priorExact": {
+        "id": "BP-MSG-20261219-010",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261219-012",
+      "sha256": "b4234d0385d99d9bfd122907b9c16fbd533402d0070d9fce01813576baf53604",
+      "bodyBlob": "11288759f6f21951bac938d1c295f9bdfe09379e",
+      "envelopeBlob": "f21db1d29471ac118f38ff9dd0ffd1e6e00b0e74",
+      "priorExact": {
+        "id": "BP-MSG-20261219-012",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261219-015",
+      "sha256": "3b90d6e791988d44bc663d02af6bcc92c87424a894b8d51d7d00331091d78d0d",
+      "bodyBlob": "c0b9597312b5788c07a5fa60894c393989e40e3b",
+      "envelopeBlob": "1998b7eeafb27515e0ca5d511864964961deb4b2",
+      "priorExact": {
+        "id": "BP-MSG-20261219-015",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261219-016",
+      "sha256": "ac58faddcf98ea0083701595f07b0754ccc6129baaa396a4150bac35a89f4e94",
+      "bodyBlob": "33bfe03ded56c01b3cc0412f74b9fccbe38a869b",
+      "envelopeBlob": "0bae81574e3c1077e71828d292b6ae43fb942ccf",
+      "priorExact": {
+        "id": "BP-MSG-20261219-016",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261220-034",
+      "sha256": "19ea4e0c1638dae34efb6e1143c9e907d237cdfb518df50bfb6c0364b1f93f46",
+      "bodyBlob": "be7f854c6c1258b9d4ad1aceb092d2e35297b334",
+      "envelopeBlob": "ab729bdba6079f6bab51e98987f7f80bb2a78f77",
+      "priorExact": {
+        "id": "BP-MSG-20261220-034",
+        "manifestEntryExact": true,
+        "envelopeBlobUnchanged": true,
+        "bodyBlobUnchanged": true
+      }
+    },
+    {
+      "id": "BP-MSG-20261220-036",
+      "sha256": "0f8a194673a1347f273524208b63963b9999b08b9811ee45a1d1052ec44a5842",
+      "bodyBlob": "8a6901a64ffcbef0bca47401ccdb757c7dab53b9",
+      "envelopeBlob": "cc3078475e71ac6a2555a00f28a0563ccdd63a73",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-037",
+      "sha256": "222a791b683897e286fb6641093b353377a9258bf2af054f360b61dd0475a491",
+      "bodyBlob": "1fdc1a4da6b21f7e20bcb71e0e0c168d074a23f8",
+      "envelopeBlob": "ae6ae7a992ef12ace94f9fc560f35420e55fee30",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-038",
+      "sha256": "9df3e6ac847c77e81720e764c901f1bfd7664e4272c412792e76540640d39fd2",
+      "bodyBlob": "f973f244e052fabb83da98ac39eabc9cf03733ef",
+      "envelopeBlob": "41170861131270cabe61b4b1822278331d3932ff",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-039",
+      "sha256": "53bd22b1c8678c5c0adb674009b6bd00144863f824fe5917f18e0b55921f55ce",
+      "bodyBlob": "5441b29ed424c9852c22a9a176a5a609d7243fa9",
+      "envelopeBlob": "0996d76f07e97a3922fc37263cfe23d4eb93bb3b",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-040",
+      "sha256": "22340264db0316615fc52c5155ab9a47cf8e6dff10dee6d86286cdd2af4d9bb3",
+      "bodyBlob": "5176cc97f8a1c900cb60101751f271c81073b3f8",
+      "envelopeBlob": "d5efbf2ed4f0a4359da411fc6f3311984217afdc",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-041",
+      "sha256": "395b7ae4621fdcbb78b0192349b0b0465d4258bee4bb47b2cfa8a64ccd21cae5",
+      "bodyBlob": "a9c3c2536d4e8f767e1ce7c3bf8c1c3c9430a438",
+      "envelopeBlob": "14b740194204e81a3ea63c34fe9975a45600f005",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-042",
+      "sha256": "840782f2bcd21f5f5a52aba903f61bc48f9e03f2d55dae7267d9a764f74b0ca3",
+      "bodyBlob": "549b44f1ffb7e4e326eba5d5ebea027a7f61b65d",
+      "envelopeBlob": "46c5546617532990cdbde005dbf7651e4ad20f37",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-043",
+      "sha256": "a15a5ff50f4c9775097bb89a5c1e9e974969958f009d6aec538897d33aa17f69",
+      "bodyBlob": "f87caa6d246d47ad6e7d0ca358edc8a6812bb385",
+      "envelopeBlob": "c3297803320891bc4f817e1a8f96fecbf129706c",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-044",
+      "sha256": "e2cc61b1a7f3e4582ee70e89c56a6f06f999272bad0f13a87ab9dbc081b4799e",
+      "bodyBlob": "7dbb9ee7dc7b48cba048854dc13cf21d9281b6f5",
+      "envelopeBlob": "b376cddccd68d3be1df34fddaa8a38d9c9cb01e7",
+      "priorExact": null
+    },
+    {
+      "id": "BP-MSG-20261220-045",
+      "sha256": "7f318a840b101ec17ca81c8d67542186b5eaf788257c4e90099882a38652a961",
+      "bodyBlob": "c4f6f0ca5226707c7b779aa4551e65e029e09355",
+      "envelopeBlob": "8e57a9176164473caa39e8ef9f7d87de471eb9e5",
+      "priorExact": null
+    }
+  ],
+  "processed_ledger": "unchanged; verification/recovery filing not processing completion",
+  "phase_G": "open; relayed session"
+}
