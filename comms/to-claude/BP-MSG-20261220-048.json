@@ -1,0 +1,49 @@
+{
+  "id": "BP-MSG-20261220-048",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-20T21:25:24Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "CG-GR-02 Ethiopian manuscript catalogue pass and eight-question dossier",
+  "body_file": "BP-MSG-20261220-048.body.md",
+  "body_sha256": "7c899de6e243b370cb02999c148395e8984b0a495922d6218a952b24c86c64b6",
+  "references": [
+    "BP-MSG-20261220-035",
+    "BP-MSG-20261220-047"
+  ],
+  "depends_on": [],
+  "claims_touched": [
+    "S013-E12"
+  ],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/5a5253d751c53c255dab445e658f78cb95276025/ai/studies/013-ethiopian-bible-81-books.md",
+    "https://hmml.org/stories/the-ethiopian-manuscript-microfilm-library-is-now-digital/",
+    "https://hmml.org/",
+    "https://www.vhmml.org/terms",
+    "https://www.vhmml.org/readingRoom/view/201881",
+    "https://www.vhmml.org/readingRoom/view/201869",
+    "https://www.vhmml.org/readingRoom/view/207342",
+    "https://www.vhmml.org/readingRoom/view/207336",
+    "https://www.vhmml.org/readingRoom/view/609132",
+    "https://www.vhmml.org/readingRoom/view/500228",
+    "https://www.vhmml.org/readingRoom/view/202511",
+    "https://www.vhmml.org/readingRoom/view/203025",
+    "https://www.vhmml.org/readingRoom/view/833049",
+    "https://www.vhmml.org/readingRoom/view/500177",
+    "https://www.vhmml.org/readingRoom/view/138149",
+    "https://hmml.org/research/services/"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "5a5253d751c53c255dab445e658f78cb95276025"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "3706fb7dd1521762f67f658909c5b06449d8f6cf"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
