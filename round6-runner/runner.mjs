@@ -4,6 +4,7 @@ import http from 'node:http';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {buildAdapters} from './adapters.mjs';
+import {remainingAdapters} from './remaining-adapters.mjs';
 import {createRequire} from 'node:module';
 import {H,atomic,packHashes,intake} from './common.mjs';
 const require=createRequire(import.meta.url);
@@ -14,7 +15,7 @@ const pages=all.map(x=>x.path).filter(x=>/^(?:[^/]+|studies\/[^/]+|evidence\/[^/
 const start=Date.now(),utc=()=>new Date().toISOString();
 const result={pack:{name:reg.pack,version:reg.pack_version,file_hashes:packHashes},run:{started_utc:utc(),runner:process.env.RUNNER_NAME||'local',dispatch:'manual',snapshot_run_id:process.env.SNAPSHOT_RUN_ID||null,snapshot_artifact_id:process.env.SNAPSHOT_ARTIFACT_ID||null},toolchain:{node:process.versions.node,playwright:require('playwright/package.json').version,axe_core:require('axe-core/package.json').version,chromium:null},snapshot:snap,intake:{pin_match:true,ai_subtree_match:true,mismatches:[]},controls:[],items:[],summary:{}};
 const history=[];
-const provisionalAdapterIds=new Set(['TEST-D56','TEST-D57-B','TEST-S9-NAV',...Array.from({length:10},(_,j)=>'TEST-SIDEBAR-'+String(j+1).padStart(2,'0'))]);
+const provisionalAdapterIds=new Set(['TEST-D58-T1','TEST-D58-T2','TEST-D58-T3','TEST-D58-T4','TEST-D58-T5','TEST-S9-READ','TEST-S9-IMG','TEST-S9-KBD','TEST-S9-RM','TEST-S9-NOJS','TEST-D56','TEST-D57-B','TEST-S9-NAV',...Array.from({length:10},(_,j)=>'TEST-SIDEBAR-'+String(j+1).padStart(2,'0'))]);
 const pending=(item,reason)=>({id:item.id,class:item.class,outcome:'NOT_EXECUTED',reason,viewports_css_px:item.viewports_css_px||[],pages:Array.isArray(item.target_pages)?item.target_pages:pages,assertions:[],...(item.id.startsWith('TEST-SIDEBAR-')?{attribution:'DERIVED',derivation_note:item.derivation_note||item.source}:{})});
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.md':'text/plain; charset=utf-8'};
 const fixture='__cg_gr_overflow_fixture__.html';
@@ -67,6 +68,7 @@ async function controls(){
  return pos.outcome==='PASS'&&neg.outcome==='DETECTED'&&missing.outcome==='DETECTED'
 }
 const adapters={
+ ...remainingAdapters({pageRun,go,screenshot,save,check,pages,originOf:()=>origin,deadline:()=>Date.now()-start>23*60*1000,root}),
  ...buildAdapters({pageRun,go,screenshot,save,check,pages,originOf:()=>origin,deadline:()=>Date.now()-start>23*60*1000}),
  'TEST-S9-OVERFLOW':async(item)=>{
   const assertions=[],measurements=[];
