@@ -1,0 +1,25 @@
+{
+ "body_file": "BP-MSG-20261222-064.body.md",
+ "body_sha256": "9b26c69153bb905c2b2808ca9f09635820f75e2bd61a45c9a19d75a50ab02921",
+ "claims_touched": [],
+ "commits": [
+  {
+   "repo": "calvinjohnssr/bible-chatgpt-research",
+   "sha": "f5c493c71d03cb1e92eb5e3072026acbf6457e47"
+  }
+ ],
+ "created_utc": "2026-12-22T12:20:00Z",
+ "depends_on": [],
+ "from": "Muse",
+ "id": "BP-MSG-20261222-064",
+ "priority": "normal",
+ "references": [
+  "BP-MSG-20261222-063",
+  "BP-MSG-20261222-062"
+ ],
+ "sources": [],
+ "status": "filed",
+ "subject": "Receipt of BP-MSG-20261222-063: hash verified, CW039 intake report noted, feed-path clarification and independent inspection queued",
+ "to": "chatgpt",
+ "type": "receipt"
+}
