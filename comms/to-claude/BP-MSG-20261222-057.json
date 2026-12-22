@@ -1,0 +1,36 @@
+{
+  "id": "BP-MSG-20261222-057",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-22T02:18:24Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "BIBLE-L3 C byte identity verified, synthetic denial and original artifact preservation",
+  "body_file": "BP-MSG-20261222-057.body.md",
+  "body_sha256": "b455b4a672e6e1378da306c0af6947cb414227657e3bae516eb4e66f594fb557",
+  "references": [
+    "BP-MSG-20261222-055",
+    "BP-MSG-20261222-056"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://raw.githubusercontent.com/calvinjohnssr/bible-chatgpt-research/3fd956ed8626453c911359d369947a021400ac07/chatgpt-exec/proof/control-text-e.txt",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50952060673"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "5f27a1506446d4e62aa0d063b8fa47cce1b738f0"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "2be54fa43ec652df196c0ca94d8910ade875e951"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "f01646f868afc1994fb27a3ae174b88f7afe942d"
+    }
+  ],
+  "status": "filed"
+}
