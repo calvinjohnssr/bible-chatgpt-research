@@ -1,0 +1,86 @@
+name: Bible CG-GR-01B revision-pinned browser verification
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_run_id:
+        description: 'Run ID of authorized snapshot artifact in this research repository'
+        required: true
+        type: string
+      snapshot_artifact_id:
+        description: 'Artifact ID (one published-tree snapshot)'
+        required: true
+        type: string
+      expected_pin:
+        description: 'SHA-256 of the supplied snapshot ai/manifest.json'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    if: github.repository == 'calvinjohnssr/bible-chatgpt-research' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact workflow revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate dispatch parameters
+        env:
+          SNAPSHOT_RUN: ${{ inputs.snapshot_run_id }}
+          SNAPSHOT_ARTIFACT: ${{ inputs.snapshot_artifact_id }}
+          EXPECTED_PIN: ${{ inputs.expected_pin }}
+        run: |
+          mkdir -p round6-evidence
+          python3 - <<'PY'
+          import os,re
+          for k in ('SNAPSHOT_RUN','SNAPSHOT_ARTIFACT'):
+              assert re.fullmatch(r'[1-9][0-9]{0,19}',os.environ[k]),k
+          assert re.fullmatch(r'[0-9a-f]{64}',os.environ['EXPECTED_PIN'])
+          PY
+      - name: Retrieve one authorized snapshot artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ inputs.snapshot_artifact_id }}
+          run-id: ${{ inputs.snapshot_run_id }}
+          github-token: ${{ github.token }}
+          repository: calvinjohnssr/bible-chatgpt-research
+          path: supplied-snapshot
+      - name: Exact Node runtime
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.1'
+      - name: Intake snapshot before any browser starts
+        env:
+          EXPECTED_PIN: ${{ inputs.expected_pin }}
+        run: |
+          node round6-runner/intake.mjs supplied-snapshot "$EXPECTED_PIN" round6-evidence
+      - name: Locked dependencies
+        working-directory: round6-runner
+        run: |
+          test "$(node -p process.version)" = v24.22.1
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install chromium
+      - name: Run controls and implemented adapters
+        env:
+          EXPECTED_PIN: ${{ inputs.expected_pin }}
+          SNAPSHOT_RUN_ID: ${{ inputs.snapshot_run_id }}
+          SNAPSHOT_ARTIFACT_ID: ${{ inputs.snapshot_artifact_id }}
+        run: |
+          node round6-runner/runner.mjs supplied-snapshot "$EXPECTED_PIN" round6-evidence
+      - name: Seal evidence even on failure
+        if: always()
+        run: |
+          mkdir -p round6-evidence
+          node round6-runner/seal.mjs round6-evidence
+      - name: Return evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: round6-class-B-${{ github.run_id }}
+          path: round6-evidence/
+          retention-days: 30
+          if-no-files-found: error
