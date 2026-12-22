@@ -1,0 +1,37 @@
+{
+  "id": "BP-MSG-20261222-058",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-22T02:25:46Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "CW037 coordination: actual Actions permission evidence and CG-GR-03-F1 primary-source confirmation",
+  "body_file": "BP-MSG-20261222-058.body.md",
+  "body_sha256": "bbbb845c42f00dc55861800941a9f6dbb8555688148fcd43a88e9561783450ae",
+  "references": [
+    "BP-MSG-20261222-055",
+    "BP-MSG-20261222-056",
+    "BP-MSG-20261222-057"
+  ],
+  "depends_on": [],
+  "claims_touched": [
+    "S014-T10"
+  ],
+  "sources": [
+    "https://bibleproject.huji.ac.il/sites/default/files/he_bible_project/files/a_fragment_of_the_aleppo_codex_exodus_8.pdf#page=20",
+    "https://doi.org/10.1163/2589255X-02601009",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50952060673/job/157293628044",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50950392605/job/157288048364"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "0d338684427c920ef0d2153295452dbb0e733ddb"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "f01646f868afc1994fb27a3ae174b88f7afe942d"
+    }
+  ],
+  "status": "filed"
+}
