@@ -1,0 +1,13 @@
+{
+  "name": "bible-cg-gr-01b",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.22.1"
+  },
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.57.0"
+  }
+}
