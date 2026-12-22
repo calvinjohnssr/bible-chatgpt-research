@@ -1,0 +1,102 @@
+name: Bible Project independent execution lane
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'chatgpt-exec/**'
+permissions:
+  contents: read
+concurrency:
+  group: bible-exec-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.repository == 'calvinjohnssr/bible-chatgpt-research' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact event
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact manifest before executing any bundle code
+        id: gate
+        shell: bash
+        run: |
+          mkdir -p lane-evidence
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,stat,sys,datetime,shutil
+          root=pathlib.Path('chatgpt-exec')
+          out=pathlib.Path('lane-evidence')
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          receipt={'event_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'python':sys.version,'gate':'FAIL','sources':[]}
+          try:
+            if not stat.S_ISDIR(root.lstat().st_mode):raise ValueError('lane root not a real directory')
+            mf=root/'MANIFEST.sha256'
+            if not stat.S_ISREG(mf.lstat().st_mode):raise ValueError('manifest not regular')
+            raw=mf.read_bytes()
+            if not raw.endswith(b'\n') or b'\x00' in raw or b'\r' in raw:raise ValueError('manifest encoding')
+            declared={}
+            for line in raw[:-1].split(b'\n'):
+              m=re.fullmatch(rb'([0-9a-f]{64})  ([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*)',line)
+              if not m:raise ValueError('manifest syntax')
+              h,p=(x.decode('ascii') for x in m.groups())
+              if p in declared or p=='MANIFEST.sha256' or any(x in ('.','..') or x.startswith('.') for x in p.split('/')):raise ValueError('duplicate or prohibited manifest path')
+              declared[p]=h
+            actual={}
+            for p in root.rglob('*'):
+              mode=p.lstat().st_mode
+              if stat.S_ISDIR(mode):continue
+              if not stat.S_ISREG(mode):raise ValueError('nonregular entry '+str(p))
+              rel=p.relative_to(root).as_posix()
+              if rel=='MANIFEST.sha256':continue
+              actual[rel]=p
+            if set(actual)!=set(declared) or 'run.sh' not in actual:raise ValueError('manifest file set mismatch')
+            for rel,p in sorted(actual.items()):
+              b=p.read_bytes();h=H(b)
+              if h!=declared[rel]:raise ValueError('hash mismatch '+rel)
+              receipt['sources'].append({'path':rel,'bytes':len(b),'sha256':h})
+            receipt['manifest_sha256']=H(raw)
+            shutil.copytree(root,out/'executed-bundle')
+            receipt['gate']='PASS'
+          except Exception as e:
+            receipt['error']=str(e)
+          (out/'gate-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          if receipt['gate']!='PASS':sys.exit(1)
+          PY
+      - name: Execute verified bundle
+        id: execute
+        shell: bash
+        run: |
+          set +e
+          export BIBLE_EVIDENCE_DIR="$PWD/lane-evidence/results"
+          mkdir -p "$BIBLE_EVIDENCE_DIR"
+          (cd chatgpt-exec && bash run.sh) > lane-evidence/stdout.txt 2> lane-evidence/stderr.txt
+          rc=$?
+          printf '%s\n' "$rc" > lane-evidence/exit-code.txt
+          exit "$rc"
+      - name: Record outcome and payload inventory
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p lane-evidence
+          python3 - <<'PY'
+          import hashlib,pathlib,json,os,stat
+          root=pathlib.Path('lane-evidence')
+          inventory=[]
+          for p in sorted(root.rglob('*')):
+            if stat.S_ISDIR(p.lstat().st_mode):continue
+            if not stat.S_ISREG(p.lstat().st_mode):raise ValueError('nonregular evidence file')
+            b=p.read_bytes()
+            inventory.append({'path':p.relative_to(root).as_posix(),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+          (root/'payload-inventory.json').write_text(json.dumps({'run_id':os.environ['GITHUB_RUN_ID'],'event_commit':os.environ['GITHUB_SHA'],'files':inventory},indent=2)+'\n')
+          PY
+      - name: Return original evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: chatgpt-exec-${{ github.run_id }}
+          path: lane-evidence/
+          retention-days: 30
+          if-no-files-found: error
