@@ -9,7 +9,7 @@ export function files(root){
  const result=[];
  function visit(dir){
   for(const n of fs.readdirSync(dir).sort()){
-   if(n.startsWith('.')||/[\x00-\x1f\\]/.test(n))throw Error('prohibited entry '+n);
+   if((n.startsWith('.')&&!(dir===root&&n==='.nojekyll'))||/[\x00-\x1f\\]/.test(n))throw Error('prohibited entry '+n);
    const f=path.join(dir,n),s=fs.lstatSync(f);
    if(s.isDirectory())visit(f);
    else if(s.isFile()&&!s.isSymbolicLink()){const b=fs.readFileSync(f);result.push({path:path.relative(root,f).split(path.sep).join('/'),bytes:b.length,sha256:H(b)})}
