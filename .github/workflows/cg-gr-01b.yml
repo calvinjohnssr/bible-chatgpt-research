@@ -2,18 +2,25 @@ name: Bible CG-GR-01B revision-pinned browser verification
 on:
   workflow_dispatch:
     inputs:
-      snapshot_run_id:
-        description: 'Run ID of authorized snapshot artifact in this research repository'
+      snapshot_source:
+        description: 'Entry 23 source: pinned public commit or existing research artifact'
         required: true
+        type: choice
+        options: [clone, artifact]
+        default: clone
+      snapshot_run_id:
+        description: 'Artifact route only: authorized source run ID'
+        required: false
         type: string
       snapshot_artifact_id:
-        description: 'Artifact ID (one published-tree snapshot)'
-        required: true
+        description: 'Artifact route only: snapshot artifact ID'
+        required: false
         type: string
       expected_pin:
-        description: 'SHA-256 of the supplied snapshot ai/manifest.json'
+        description: 'Entry 23 ai/manifest.json SHA-256 (fixed for this commissioned run)'
         required: true
         type: string
+        default: '73b5942dc9f3b9be924211b6f61d35580d2e92af50d64e7c200f688e5ed16ca8'
 permissions:
   contents: read
   actions: read
@@ -30,6 +37,7 @@ jobs:
           persist-credentials: false
       - name: Validate dispatch parameters
         env:
+          SNAPSHOT_SOURCE: ${{ inputs.snapshot_source }}
           SNAPSHOT_RUN: ${{ inputs.snapshot_run_id }}
           SNAPSHOT_ARTIFACT: ${{ inputs.snapshot_artifact_id }}
           EXPECTED_PIN: ${{ inputs.expected_pin }}
@@ -37,11 +45,27 @@ jobs:
           mkdir -p round6-evidence
           python3 - <<'PY'
           import os,re
-          for k in ('SNAPSHOT_RUN','SNAPSHOT_ARTIFACT'):
-              assert re.fullmatch(r'[1-9][0-9]{0,19}',os.environ[k]),k
-          assert re.fullmatch(r'[0-9a-f]{64}',os.environ['EXPECTED_PIN'])
+          assert os.environ['SNAPSHOT_SOURCE'] in ('clone','artifact')
+          if os.environ['SNAPSHOT_SOURCE']=='artifact':
+              for k in ('SNAPSHOT_RUN','SNAPSHOT_ARTIFACT'):
+                  assert re.fullmatch(r'[1-9][0-9]{0,19}',os.environ[k]),k
+          else:
+              assert not os.environ['SNAPSHOT_RUN'] and not os.environ['SNAPSHOT_ARTIFACT']
+          assert os.environ['EXPECTED_PIN']=='73b5942dc9f3b9be924211b6f61d35580d2e92af50d64e7c200f688e5ed16ca8'
           PY
+      - name: Retrieve pinned Entry 23 commit (read-only, no tree code executed)
+        if: inputs.snapshot_source == 'clone'
+        run: |
+          set -euo pipefail
+          git init --quiet source-git
+          git -C source-git -c core.hooksPath=/dev/null fetch --no-tags --depth=1 https://github.com/calvinjohnssr/bible.git d12ed86c031adea55982bc571025cf0223224df3
+          test "$(git -C source-git rev-parse FETCH_HEAD)" = d12ed86c031adea55982bc571025cf0223224df3
+          test "$(git -C source-git rev-parse 'FETCH_HEAD^{tree}')" = 820d9cd43d74fc73d43638d84f06c01536ffdd75
+          mkdir -p supplied-snapshot
+          git -C source-git archive --format=tar FETCH_HEAD | tar -xf - -C supplied-snapshot
+          test -f supplied-snapshot/.nojekyll
       - name: Retrieve one authorized snapshot artifact
+        if: inputs.snapshot_source == 'artifact'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ inputs.snapshot_artifact_id }}

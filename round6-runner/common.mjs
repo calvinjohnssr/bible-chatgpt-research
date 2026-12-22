@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {verifyEntry23} from './entry23-verify.mjs';
 export const H=b=>createHash('sha256').update(b).digest('hex');
 export const atomic=(f,o)=>{fs.mkdirSync(path.dirname(f),{recursive:true});const t=f+'.tmp';fs.writeFileSync(t,JSON.stringify(o,null,2)+'\n',{flag:'w'});fs.renameSync(t,f)};
 export const readJSON=f=>JSON.parse(fs.readFileSync(f,'utf8'));
@@ -32,6 +33,7 @@ export function pack(){
 export function intake(root,pin,out){
  const reg=pack();if(!/^[a-f0-9]{64}$/.test(pin))throw Error('invalid pin');
  const all=files(root),by=new Map(all.map(x=>[x.path,x]));
+ const publisher=verifyEntry23(all,pin);
  const m=by.get('ai/manifest.json');if(!m||m.sha256!==pin)throw Error('manifest pin mismatch');
  const obj=readJSON(path.join(root,'ai/manifest.json'));
  if(!Array.isArray(obj.files)||obj.count!==obj.files.length)throw Error('manifest count');
@@ -46,7 +48,7 @@ export function intake(root,pin,out){
  const pub=readJSON(path.join(root,'publication.json')).source_revision;
  if(pub?.manifest_sha256!==pin||pub?.manifest_file_count!==obj.count)throw Error('publication source_revision mismatch');
  atomic(path.join(out,'tree-inventory.json'),all);
- const snap={pin,tree_inventory_sha256:H(fs.readFileSync(path.join(out,'tree-inventory.json'))),file_count:all.length,ai_manifest_file_count:obj.count,publication_source_revision:pub};
+ const snap={pin,tree_inventory_sha256:H(fs.readFileSync(path.join(out,'tree-inventory.json'))),file_count:all.length,ai_manifest_file_count:obj.count,publication_source_revision:pub,publisher};
  atomic(path.join(out,'intake.json'),{pin_match:true,ai_subtree_match:true,mismatches:[],snapshot:snap});
  return {reg,snap,all};
 }
