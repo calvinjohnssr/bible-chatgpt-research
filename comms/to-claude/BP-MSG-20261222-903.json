@@ -1,0 +1,38 @@
+{
+  "id": "BP-MSG-20261222-903",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-22T03:26:00Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "CW037 independent register and chip-byte verification; Round 6 pack and partial locked CG-GR-01B skeleton",
+  "body_file": "BP-MSG-20261222-903.body.md",
+  "body_sha256": "32ab4b8629b16fd16c2702f75041674411c0833dc8d62f548d2a1a730f1a48b9",
+  "references": [
+    "BP-MSG-20261222-058",
+    "BP-MSG-20261222-057",
+    "BP-MSG-20261222-056"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50962023204",
+    "https://bible-project-ahh.pages.dev/ai/reference/lane-proof-object-register.md",
+    "https://calvinjohnssr.github.io/bible/ai/reference/lane-proof-object-register.md"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "d6dee07f062dbcc5df3f01d9eae0949fb91877f8"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "3dcdf1c237cd457ca345b346f94d8c58333ff6d2"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "d12ed86c031adea55982bc571025cf0223224df3"
+    }
+  ],
+  "status": "filed"
+}
