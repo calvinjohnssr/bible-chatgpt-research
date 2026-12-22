@@ -16,6 +16,12 @@ test('missing library body',d=>fs.unlinkSync(path.join(d,'ai','example.md')),'li
 test('unapproved hidden file',d=>fs.writeFileSync(path.join(d,'.unexpected'),'x'),'prohibited entry');
 test('symlink',d=>fs.symlinkSync('index.html',path.join(d,'link')),'nonregular entry');
 test('publication pin mismatch',d=>fs.writeFileSync(path.join(d,'publication.json'),'{}'),'publication source_revision mismatch');
+test('duplicate library path',d=>{const f=path.join(d,'ai','manifest.json');const m=JSON.parse(fs.readFileSync(f));m.files.push(m.files[0]);m.count=2;fs.writeFileSync(f,JSON.stringify(m));return H(fs.readFileSync(f))},'bad/duplicate manifest path');
+test('manifest traversal',d=>{const f=path.join(d,'ai','manifest.json');const m=JSON.parse(fs.readFileSync(f));m.files[0].path='../index.html';fs.writeFileSync(f,JSON.stringify(m));return H(fs.readFileSync(f))},'bad/duplicate manifest path');
+const shell=fixture(),before=intake(shell.dir,shell.pin,fs.mkdtempSync(path.join(root,'out-'))).snap;
+fs.writeFileSync(path.join(shell.dir,'index.html'),'<main>different shell</main>');
+const after=intake(shell.dir,shell.pin,fs.mkdtempSync(path.join(root,'out-'))).snap;
+results.push({name:'G-3 shell mutation control',pass:before.pin===after.pin&&before.tree_inventory_sha256!==after.tree_inventory_sha256,before,after,scope:'Both valid library pins; different shell digest proves G-3 remains open'});
 atomic(out,{node:process.version,pack:pack().counts,results});if(results.some(x=>!x.pass))process.exitCode=1;console.log(results.map(x=>x.name+': '+(x.pass?'PASS':'FAIL')).join('\n'));
 JS
 python3 - <<'PY'

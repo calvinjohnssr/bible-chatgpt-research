@@ -5,7 +5,7 @@ export function buildAdapters({pageRun,go,screenshot,save,check,pages,originOf,d
  const checked=p=>p.locator('#bp-menu').isChecked();
  const menu=p=>p.locator('label.menubtn[for="bp-menu"]');
  const close=p=>p.locator('label.drawer-close[for="bp-menu"]');
- const waitState=async(p,want)=>{await p.waitForFunction(x=>document.querySelector('#bp-menu')?.checked===x,want);await p.waitForFunction(x=>{const d=document.querySelector('.drawer');if(!d)return false;const r=d.getBoundingClientRect();return x?(r.left>=-1&&r.right<=innerWidth+1):(r.right<=1||r.left>=innerWidth-1||getComputedStyle(d).visibility==='hidden')},want,{timeout:2000}).catch(()=>{});return await state(p)};
+ const waitState=async(p,want)=>{await p.waitForFunction(x=>document.querySelector('#bp-menu')?.checked===x,want,{timeout:2000}).catch(()=>{});await p.waitForFunction(x=>{const d=document.querySelector('.drawer');if(!d)return false;const r=d.getBoundingClientRect();return x?(r.left>=-1&&r.right<=innerWidth+1):(r.right<=1||r.left>=innerWidth-1||getComputedStyle(d).visibility==='hidden')},want,{timeout:2000}).catch(()=>{});return await state(p)};
  const state=p=>p.evaluate(()=>{const d=document.querySelector('.drawer'),b=document.querySelector('#bp-menu'),r=d?.getBoundingClientRect(),m=document.querySelector('main')?.getBoundingClientRect(),h=document.querySelector('main h1,main h2,main h3')?.getBoundingClientRect();return {checked:b?.checked??null,drawer:r?{left:r.left,right:r.right,width:r.width,top:r.top,bottom:r.bottom}:null,hidden:!!r&&(r.right<=1||r.left>=innerWidth-1||getComputedStyle(d).visibility==='hidden'),onCanvas:!!r&&r.left>=-1&&r.right<=innerWidth+1&&getComputedStyle(d).visibility!=='hidden',main:m?{left:m.left,width:m.width,top:m.top}:null,firstHeadingTop:h?.top??null,height:innerHeight,scrollY,position:d?getComputedStyle(d).position:null,active:document.activeElement?.outerHTML.slice(0,180),activeInDrawer:!!document.activeElement?.closest('.drawer'),activeMenu:document.activeElement===b||document.activeElement===document.querySelector('label.menubtn')}});
  const open=async p=>{await menu(p).click();return waitState(p,true)};
  const focusStyle=p=>p.evaluate(()=>{const b=document.querySelector('#bp-menu'),m=document.querySelector('.menubtn'),s=getComputedStyle(m);return {active:document.activeElement?.outerHTML.slice(0,180),isMenu:document.activeElement===b||document.activeElement===m,outline:s.outlineStyle,outlineWidth:parseFloat(s.outlineWidth),shadow:s.boxShadow}});
@@ -18,7 +18,7 @@ export function buildAdapters({pageRun,go,screenshot,save,check,pages,originOf,d
    if(deadline())throw Error('partial time budget');
    await pageRun(width,async(p,logs)=>{
     await go(p,rel);let m=await fn(p,width,rel);
-    const evidence=[await screenshot(p,item.id,width,slug(rel)+'__final')];
+    const evidence=[...(m.evidence||[]),await screenshot(p,item.id,width,slug(rel)+'__final')];
     for(let j=0;j<m.checks.length;j++){const x=m.checks[j];assertions.push(check(x[0],x[1],{page:rel,width,...(x[2]||{})},evidence))}
     if(item.id==='TEST-D56')assertions.push(check(item.pass_criteria[3],logs.length===0,{page:rel,width,logs}));
     measurements.push({page:rel,width,observed:m.observed,logs});
@@ -49,17 +49,17 @@ export function buildAdapters({pageRun,go,screenshot,save,check,pages,originOf,d
   return result([[item.pass_criteria[0],closed(b)&&closed(c)&&!toggleError,{b,c,toggleError}],[item.pass_criteria[1],sameMain(a,b)&&sameMain(a,c)&&a.scrollY===b.scrollY&&a.scrollY===c.scrollY,{a,b,c}]],{a,b,c,toggleError})
  }),
  'TEST-SIDEBAR-04':item=>test(item,async(p,w,rel)=>{
-  const opened=await open(p),g=p.locator('.drawer details').filter({has:p.locator('summary').getByText('Biblical Studies',{exact:true})}).first();
+  const opened=await open(p),shot=await screenshot(p,item.id,w,slug(rel)+'__nojs-open'),g=p.locator('.drawer details').filter({has:p.locator('summary').filter({hasText:/^Biblical Studies$/})}).first();
   await g.locator('summary').click();const expanded=await g.evaluate(e=>e.open);const link=g.locator('a[href]').filter({hasText:'Document Library'}).first();
   const dest=await link.evaluate(e=>new URL(e.href).pathname);await link.click();await p.waitForLoadState('domcontentloaded');
   const navigated=new URL(p.url()).pathname===dest;const again=await open(p);await close(p).click();const shut=await waitState(p,false);
-  return result([[item.pass_criteria[0],visible(opened)&&expanded&&navigated&&visible(again)&&closed(shut),{opened,expanded,navigated,again,shut,dest}]],{rel,opened,expanded,navigated,again,shut})
+  return {...result([[item.pass_criteria[0],visible(opened)&&expanded&&navigated&&visible(again)&&closed(shut),{opened,expanded,navigated,again,shut,dest}]],{rel,opened,expanded,navigated,again,shut}),evidence:[shot]}
  },{javaScriptEnabled:false}),
  'TEST-SIDEBAR-05':item=>test(item,async p=>{
   const before=await focusStyle(p),order=await fkey(p),f=order.at(-1),first=order[0]?.active?.includes('skip-link'),found=!!f?.isMenu;
-  if(found)await p.keyboard.press('Space');const s=await state(p);
+  const focusShot=await screenshot(p,item.id,1440,'menu-focus');if(found)await p.keyboard.press('Space');const s=await state(p);
   const indicator=found&&((f.outline!=='none'&&f.outlineWidth>0&&(f.outline!==before.outline||f.outlineWidth!==before.outlineWidth))||(f.shadow!=='none'&&f.shadow!==before.shadow));
-  return result([[item.pass_criteria[0],first&&found&&order.length<=6,{order}],[item.pass_criteria[1],indicator,{before,f}],[item.pass_criteria[2],s.checked===true,{s}]],{order,s})
+  return {...result([[item.pass_criteria[0],first&&found&&order.length<=6,{order}],[item.pass_criteria[1],indicator,{before,f}],[item.pass_criteria[2],s.checked===true,{s}]],{order,s}),evidence:[focusShot]}
  }),
  'TEST-SIDEBAR-06':item=>test(item,async p=>{const a=await open(p);await p.keyboard.press('Escape');const b=await waitState(p,false);return result([[item.pass_criteria[0],visible(a)&&closed(b),{a,b}]],{a,b})}),
  'TEST-SIDEBAR-07':item=>test(item,async p=>{
@@ -69,10 +69,10 @@ export function buildAdapters({pageRun,go,screenshot,save,check,pages,originOf,d
  }),
  'TEST-SIDEBAR-08':item=>test(item,async p=>{
   await open(p);const groups=p.locator('.drawer .dgroup');const before=await groups.evaluateAll(es=>es.map(e=>({tag:e.tagName,open:e.open})));
-  const g=groups.filter({has:p.locator('summary').getByText('Biblical Studies',{exact:true})}).first();await g.locator('summary').click();
-  const link=g.locator('a[href]').filter({hasText:'Document Library'}).first(),shown=await link.isVisible(),expanded=await g.evaluate(e=>e.open),dest=await link.evaluate(e=>new URL(e.href).pathname);
+  const g=groups.filter({has:p.locator('summary').filter({hasText:/^Biblical Studies$/})}).first();await g.locator('summary').click();
+  const expandedShot=await screenshot(p,item.id,390,'expanded-group');const link=g.locator('a[href]').filter({hasText:'Document Library'}).first(),shown=await link.isVisible(),expanded=await g.evaluate(e=>e.open),dest=await link.evaluate(e=>new URL(e.href).pathname);
   await link.click();await p.waitForLoadState('domcontentloaded');const landed=new URL(p.url()).pathname;
-  return result([[item.pass_criteria[0],before.length>0&&before.every(x=>x.tag==='DETAILS'&&!x.open),{before}],[item.pass_criteria[1],expanded&&shown&&landed===dest,{expanded,shown,dest,landed}]],{before,landed})
+  return {...result([[item.pass_criteria[0],before.length>0&&before.every(x=>x.tag==='DETAILS'&&!x.open),{before}],[item.pass_criteria[1],expanded&&shown&&landed===dest,{expanded,shown,dest,landed}]],{before,landed}),evidence:[expandedShot]}
  }),
  'TEST-SIDEBAR-09':item=>test(item,async(p,w,rel)=>{
   await open(p);const links=await p.locator('.drawer a[aria-current="page"]').evaluateAll(es=>es.map(e=>({href:e.href,path:new URL(e.href).pathname})));
@@ -88,7 +88,7 @@ export function buildAdapters({pageRun,go,screenshot,save,check,pages,originOf,d
  'TEST-S9-NAV':item=>test(item,async(p,w,rel)=>{
   const data=await p.evaluate(()=>({links:[...document.querySelectorAll('a[href]')].map(e=>({href:e.href,local:new URL(e.href).origin===location.origin})),quick:[...document.querySelectorAll('.topbar .quick a')].map(e=>({text:e.textContent.trim(),href:e.href}))}));
   const distinct=[...new Set(data.links.filter(x=>x.local).map(x=>x.href))],bad=[];
-  for(const href of distinct){const u=new URL(href);u.hash='';try{const resp=await fetch(u,{redirect:'manual'});if(resp.status!==200)bad.push({href,status:resp.status})}catch(e){bad.push({href,error:String(e)})}}
+  for(const href of distinct){const u=new URL(href);u.hash='';try{const resp=await p.request.get(u.href,{maxRedirects:0,timeout:5000});if(resp.status()!==200)bad.push({href,status:resp.status()});await resp.dispose()}catch(e){bad.push({href,error:String(e)})}}
   const names=['Home','Book of Giants','Studies','Search','Progress'];
   const quickOK=names.every(n=>data.quick.some(x=>x.text===n&&!bad.some(b=>b.href===x.href)));
   return result([[item.pass_criteria[0],bad.length===0,{links:distinct.length,bad}],[item.pass_criteria[1],quickOK,{quick:data.quick}]],{rel,bad,quick:data.quick})
@@ -97,8 +97,8 @@ export function buildAdapters({pageRun,go,screenshot,save,check,pages,originOf,d
   const m=await p.evaluate(()=>{const R=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height}};const top=document.querySelectorAll('.topbar'),main=document.querySelector('main'),cards=[...document.querySelectorAll('.fcard')],giants=cards.find(x=>x.querySelector('a[href="giants.html"]')),latest=cards.filter(x=>x.querySelector('a[href^="studies/"]')).sort((a,b)=>b.querySelector('a').getAttribute('href').localeCompare(a.querySelector('a').getAttribute('href')))[0];const p=giants?.querySelector('h3+p'),range=document.createRange();if(p)range.selectNodeContents(p);const first=range.getClientRects()[0];return {topbars:top.length,topBefore:!!(top[0]&&main&&(top[0].compareDocumentPosition(main)&Node.DOCUMENT_POSITION_FOLLOWING)),line:R(document.querySelector('.fd-line')),giants:R(giants?.querySelector('h3')),giantsFirstLine:first?{top:first.top,bottom:first.bottom}:null,latest:R(latest?.querySelector('h3')),height:innerHeight,width:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
   const inside=x=>x&&x.top>=0&&x.bottom<=m.height,phone=[320,375,390].includes(w);
   // Logs are checked explicitly by the wrapper below, not inferred from page load.
-  if([390,1440].includes(w))await screenshot(p,item.id,w,'full-page',true);
-  return result([[item.pass_criteria[0],m.topbars===1&&m.topBefore&&inside(m.line),m],[item.pass_criteria[1],!phone||inside(m.giants)&&inside(m.giantsFirstLine)&&m.latest&&m.latest.top<m.height,m],[item.pass_criteria[2],m.scrollWidth<=m.width+1,m]],m)
+  const shots=[390,1440].includes(w)?[await screenshot(p,item.id,w,'full-page',true)]:[];
+  return {...result([[item.pass_criteria[0],m.topbars===1&&m.topBefore&&inside(m.line),m],[item.pass_criteria[1],!phone||inside(m.giants)&&inside(m.giantsFirstLine)&&m.latest&&m.latest.top<m.height,m],[item.pass_criteria[2],m.scrollWidth<=m.width+1,m]],m),evidence:shots}
  }),
  'TEST-D57-B':item=>test(item,async(p,w,rel)=>{
   const m=await p.evaluate(()=>{const d={};for(const e of document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]'))d[e.getAttribute('property')||e.name]=e.content;return {meta:d,canonical:document.querySelector('link[rel="canonical"]')?.href||null}});
@@ -108,7 +108,7 @@ export function buildAdapters({pageRun,go,screenshot,save,check,pages,originOf,d
     const local=originOf()+u.pathname;image=await p.evaluate(async url=>{const resp=await fetch(url);const i=new Image();i.src=url;await i.decode();return {status:resp.status,w:i.naturalWidth,h:i.naturalHeight}},local)
    }
   }catch(e){image={error:String(e)}}
-  return result([[item.pass_criteria[0],keys.every(k=>typeof m.meta[k]==='string'&&m.meta[k].trim())&&Object.values(m.meta).every(x=>x.trim()),{...m}],[item.pass_criteria[1],image?.status===200&&image.w===1200&&image.h===630,{image}],[item.pass_criteria[2],canonical,{canonical,rel,urls:[m.canonical,m.meta['og:url']]}]],{m,image})
+  return result([[item.pass_criteria[0],keys.every(k=>typeof m.meta[k]==='string'&&m.meta[k].trim())&&Object.values(m.meta).every(x=>x.trim()),{...m}],[item.pass_criteria[1],image?.status===200&&image.w===1200&&image.h===630,{image}],['Register step 3: og:url present and canonical matches the published page path',canonical,{canonical,rel,urls:[m.canonical,m.meta['og:url']]}]],{m,image})
  })
  };
 }
