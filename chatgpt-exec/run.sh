@@ -1,55 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 python3 - <<'PY'
-import pathlib,os,sys,json,hashlib,base64,collections,unicodedata,datetime,http.client,ssl,urllib.parse
+import pathlib,os,sys,json,hashlib,datetime,http.client,ssl,urllib.parse,subprocess,tempfile
 out=pathlib.Path(os.environ['BIBLE_EVIDENCE_DIR'])
+url='https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl'
+expected='4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274'
 H=lambda b:hashlib.sha256(b).hexdigest()
-h='bf2b9fd3b29a81069db1052428ecc2b7631b5816a26090a57a67253ece47e224'
-src=pathlib.Path('proof/control-text-e.txt').read_bytes();assert len(src)==136 and H(src)==h
-(out/'control-original.bin').write_bytes(src)
-raw=base64.b64decode(pathlib.Path('checkpoint-stage1.b64').read_bytes().removesuffix(b'\n'),validate=True)
-assert H(raw)=='df502fc7e854ede4e9009d97c9ef192d3860f1c1a6ff341016dc2120ec38c79d'
-(out/'checkpoint-restored.json').write_bytes(raw)
-(out/'source-receipts.json').write_text(json.dumps([{'source':'proof/control-text-e.txt','bytes':len(src),'sha256':H(src),'encoding':'UTF-8'},{'source':'T1 artifact 17501197308 checkpoint.json','bytes':len(raw),'sha256':H(raw),'encoding':'ASCII','transport':'base64'}],indent=2)+'\n')
-def strict_pairs(xs):
- d={}
- for k,v in xs:
-  if k in d:raise ValueError('duplicate key')
-  d[k]=v
- return d
-def reject(x):raise ValueError(x)
-cp=json.loads(raw.decode('ascii',errors='strict'),object_pairs_hook=strict_pairs,parse_constant=reject)
-assert set(cp)=={'schema','source_sha256','next_token','counts'} and cp['schema']==1 and cp['source_sha256']==h and cp['next_token']==8
-assert all(type(x) is int and x>0 for x in cp['counts'].values()) and sum(cp['counts'].values())==8
-tokens=src.decode('utf-8',errors='strict').split()
-assert cp['counts']==dict(collections.Counter(tokens[:8]))
-resumed=collections.Counter(cp['counts']);resumed.update(tokens[8:])
-whole=collections.Counter(tokens)
-assert resumed==whole and sum(resumed.values())==17
-def dump(c):return (json.dumps(dict(sorted(c.items())),ensure_ascii=True,sort_keys=True,separators=(',',':'))+'\n').encode('ascii')
-(out/'resumed.json').write_bytes(dump(resumed));(out/'single-run.json').write_bytes(dump(whole))
-assert dump(resumed)==dump(whole)
-(out/'T2.json').write_text(json.dumps({'F':'PASS','previous_run':50949759783,'previous_artifact':17501197308,'checkpoint_sha256':H(raw),'result_sha256':H(dump(whole)),'total':17,'distinct':len(whole),'python':sys.version,'unicode':unicodedata.unidata_version},indent=2)+'\n')
-# B: public HTTPS retrieval of the Bible Project's published protocol,
-# not battery C's as-yet unregistered proof URL.
-url='https://raw.githubusercontent.com/calvinjohnssr/bible/f01646f868afc1994fb27a3ae174b88f7afe942d/ai/reference/lane-protocol.md'
-expected='945df064c92f6bcda072cec319d0ca2d151c3ba010ac4dd20c78a1146297616a'
-requested=url;history=[]
-for _ in range(5):
- u=urllib.parse.urlsplit(url)
- assert u.scheme=='https' and u.netloc=='raw.githubusercontent.com' and u.path.startswith('/calvinjohnssr/bible/f01646f868afc1994fb27a3ae174b88f7afe942d/') and not u.query and not u.fragment
- c=http.client.HTTPSConnection(u.hostname,timeout=25,context=ssl.create_default_context())
- try:
-  c.request('GET',u.path,headers={'Accept-Encoding':'identity','User-Agent':'Bible-Project-independent-verifier/1'})
-  response=c.getresponse();status=response.status;headers=response.getheaders();b=response.read(1000001);assert len(b)<=1000000
- finally:c.close()
- history.append({'url':url,'status':status,'headers':headers,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'bytes':len(b),'sha256':H(b)})
- if status in (301,302,303,307,308):
-  url=urllib.parse.urljoin(url,next(v for k,v in headers if k.lower()=='location'));continue
- break
-else:raise ValueError('redirect limit')
-(out/'B-original.bin').write_bytes(b)
-(out/'B-receipt.json').write_text(json.dumps({'B':'PASS' if status==200 and H(b)==expected else 'FAIL','source_terms':'Project-authored public protocol; public GitHub raw resource; no third-party manuscript images or restricted texts','requested_url':requested,'final_url':url,'status':status,'history':history,'bytes':len(b),'sha256':H(b),'expected_sha256':expected},indent=2)+'\n')
+u=urllib.parse.urlsplit(url);assert u.scheme=='https' and u.netloc=='files.pythonhosted.org'
+c=http.client.HTTPSConnection(u.hostname,timeout=30,context=ssl.create_default_context())
+try:
+ c.request('GET',u.path,headers={'Accept-Encoding':'identity','User-Agent':'Bible-Project-dependency-verifier/1'})
+ r=c.getresponse();status=r.status;headers=r.getheaders();b=r.read(1000001);assert len(b)<=1000000
+finally:c.close()
+wheel=out/'six-1.17.0-py2.py3-none-any.whl';wheel.write_bytes(b)
+(out/'D-source-receipt.json').write_text(json.dumps({'requested_url':url,'final_url':url,'status':status,'redirects':[],'headers':headers,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'bytes':len(b),'sha256':H(b),'expected_sha256':expected,'source_terms':'MIT-licensed package, public PyPI distribution','pin_source':'https://pypi.org/project/six/1.17.0/#files'},indent=2)+'\n')
 assert status==200 and H(b)==expected
-print('T2 checkpoint recovery and public HTTPS B PASS')
+with tempfile.TemporaryDirectory() as tmp:
+ p=pathlib.Path(tmp);target=p/'installed';req=p/'requirements.txt';req.write_text('six==1.17.0 --hash=sha256:'+expected+'\n')
+ cmd=[sys.executable,'-m','pip','install','--disable-pip-version-check','--no-index','--no-deps','--require-hashes','--find-links',str(out),'--target',str(target),'-r',str(req)]
+ r=subprocess.run(cmd,capture_output=True);(out/'D-install.stdout').write_bytes(r.stdout);(out/'D-install.stderr').write_bytes(r.stderr);assert r.returncode==0
+ test='import sys,pathlib;sys.path.insert(0,sys.argv[1]);import six;assert six.__version__=="1.17.0";assert pathlib.Path(six.__file__).is_relative_to(pathlib.Path(sys.argv[1]));assert six.ensure_text(b"Bible")=="Bible";print(six.__version__,six.__file__)'
+ r=subprocess.run([sys.executable,'-I','-c',test,str(target)],capture_output=True);(out/'D-import.stdout').write_bytes(r.stdout);(out/'D-import.stderr').write_bytes(r.stderr);assert r.returncode==0
+ (out/'D-result.json').write_text(json.dumps({'D':'PASS','version':'1.17.0','wheel_sha256':H(b),'python':sys.version,'offline_install':True,'import_from_isolated_target':True,'consumed_effect':'six.ensure_text(b"Bible") == "Bible"'},indent=2)+'\n')
+print('D PASS')
 PY
