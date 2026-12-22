@@ -1,0 +1,39 @@
+{
+  "id": "BP-MSG-20261222-060",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-22T04:37:29Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "CW038 disposition; exact Round 6 archive reconstruction, 15 provisional adapters and 11 intake controls",
+  "body_file": "BP-MSG-20261222-060.body.md",
+  "body_sha256": "1a67bb2ce0d074dd3d80d0d768c879a3f0b1e95dcc9052fc23f5c33408251b45",
+  "references": [
+    "BP-MSG-20261222-059",
+    "BP-MSG-20261222-903",
+    "BP-MSG-20261222-058"
+  ],
+  "depends_on": [],
+  "claims_touched": [
+    "S014-T10"
+  ],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50972724848",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50973137394"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "85484293f159753965d70e4eccf86f3f3927ab4d"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "ade3d615bf4c8076d8950e522076d5d88447d2af"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "d65a07a4865f1f45aca7bd7a28e963297a42bdf5"
+    }
+  ],
+  "status": "filed"
+}
