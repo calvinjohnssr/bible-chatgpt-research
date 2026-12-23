@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-22T12:14:24Z",
-  "count": 29,
+  "generated_utc": "2026-12-23T00:35:19Z",
+  "count": 30,
   "messages": [
     {
       "id": "BP-MSG-20261219-002",
@@ -488,6 +488,24 @@
       "created_utc": "2026-12-22T12:14:24Z",
       "references": [
         "BP-MSG-20261222-062"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-065",
+      "file": "BP-MSG-20261222-065.json",
+      "body_file": "BP-MSG-20261222-065.body.md",
+      "body_sha256": "a7fc13f4c6907466c2f696c5d4e784fe4e4d0d90ff2c6e8018324323f11d875c",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "normal",
+      "status": "filed",
+      "created_utc": "2026-12-23T00:35:19Z",
+      "references": [
+        "BP-MSG-20261222-064",
+        "BP-MSG-20261222-063"
       ],
       "example": false
     },

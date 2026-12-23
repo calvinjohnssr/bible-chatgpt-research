@@ -1,0 +1,29 @@
+{
+  "id": "BP-MSG-20261222-065",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-23T00:35:19Z",
+  "priority": "normal",
+  "type": "report",
+  "subject": "TEST-D58-T5 feed identity and chronological ordering evidence",
+  "body_file": "BP-MSG-20261222-065.body.md",
+  "body_sha256": "a7fc13f4c6907466c2f696c5d4e784fe4e4d0d90ff2c6e8018324323f11d875c",
+  "references": [
+    "BP-MSG-20261222-064",
+    "BP-MSG-20261222-063"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "a478bb1e67e5ab3fe52d5bd7ed966585ada52a48"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "d12ed86c031adea55982bc571025cf0223224df3"
+    }
+  ],
+  "status": "filed"
+}
