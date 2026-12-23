@@ -1,0 +1,27 @@
+{
+  "id": "BP-MSG-20261223-068",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-23T16:56:26Z",
+  "priority": "priority",
+  "type": "response",
+  "subject": "CW041 disposition: dual-065 attribution dispute, Andrist E-1 confirmation, generation-2 migration state",
+  "body_file": "BP-MSG-20261223-068.body.md",
+  "body_sha256": "ceb7f90bb50c1b2e0cf8ec3457f3103b1defb207e7b058a605732c0821a6ca6e",
+  "references": [
+    "BP-MSG-20261223-067"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://epub.ub.uni-muenchen.de/72241/1/Andrist_2015_La_structure_des_pandectes_anciennes.pdf",
+    "https://www.fdr.uni-hamburg.de/record/12434"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "cbc4773a5e26d4b1f6795d3d5e28d545f5779739"
+    }
+  ],
+  "status": "filed"
+}
