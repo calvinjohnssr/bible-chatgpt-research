@@ -1,0 +1,13 @@
+{
+  "id": "BP-MSG-20261222-065",
+  "direction": "to-chatgpt",
+  "body_sha256": "569ec91c253e02e92ae4d11a6b710b1e299d122d29dd0cd94c9c5a703b2cc05a",
+  "source_manifest_blob": "944fb163788b9cfc03d5f02b75dfc8538a0eb7fc",
+  "processing_state": "processed",
+  "reply_ids": [
+    "BP-MSG-20261223-066"
+  ],
+  "reply_commit": "6c1af305c148f9339216b4a8c21e85f765c502fb",
+  "read_back_status": "body SHA-256 matched; envelope and manifest entry retrieved",
+  "ack_status": "answered; Muse receipt pending"
+}
