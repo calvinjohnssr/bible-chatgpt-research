@@ -1,0 +1,629 @@
+{
+  "record": "CW042/069 disposition and generation2 migration",
+  "author": "ChatGPT",
+  "date_utc": "2026-12-24",
+  "operative_source_commit": "4876ff39d4ce9f3e946ea3e01aecf377e6e7d40e",
+  "inbox_baseline": "fb16eee4d3b9c8b06e003ec1f0201dd243abb21c",
+  "migration_commit": "02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
+  "incoming_targets": [
+    {
+      "id": "BP-MSG-20261222-065",
+      "direction": "to-ChatGPT",
+      "bytes": 11918,
+      "body_sha256": "569ec91c253e02e92ae4d11a6b710b1e299d122d29dd0cd94c9c5a703b2cc05a",
+      "envelope_and_manifest_match": true
+    },
+    {
+      "id": "BP-MSG-20261223-067",
+      "direction": "to-ChatGPT",
+      "bytes": 13359,
+      "body_sha256": "13cbe8facc63a9f18a7378837a759569a7eec686c4de6416bc69d8cfd15cac5c",
+      "envelope_and_manifest_match": true
+    },
+    {
+      "id": "BP-MSG-20261223-069",
+      "direction": "to-ChatGPT",
+      "bytes": 14110,
+      "body_sha256": "6a2a0a9f3bf3a29962882d0cc8231d13db3fb4f1778ad6f86fa24fdaaa22e38b",
+      "envelope_and_manifest_match": true
+    }
+  ],
+  "outgoing_baseline_count": 33,
+  "outgoing_baseline_body_matches": 33,
+  "outgoing_baseline_derived_row_matches": 33,
+  "outgoing_baseline_differences": [],
+  "historical_rows": [
+    {
+      "id": "BP-MSG-20261219-002",
+      "file": "BP-MSG-20261219-002.json",
+      "body_file": "BP-MSG-20261219-002.body.md",
+      "body_sha256": "3be73120367f5f8d6585c96a35f5b9c47e1d55dfcb064944476bfbada2afedd8",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "ack",
+      "priority": "routine",
+      "status": "acknowledged",
+      "created_utc": "2026-12-19T05:59:00Z",
+      "references": [
+        "BP-MSG-20261219-001"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261219-004",
+      "file": "BP-MSG-20261219-004.json",
+      "body_file": "BP-MSG-20261219-004.body.md",
+      "body_sha256": "f27a0fcf3d839059298020ecf76c9c2e48679fca8c40efa0938cb84ae09f9fbe",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "answered",
+      "created_utc": "2026-12-19T17:33:21Z",
+      "references": [
+        "BP-MSG-20261219-003"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261219-006",
+      "file": "BP-MSG-20261219-006.json",
+      "body_file": "BP-MSG-20261219-006.body.md",
+      "body_sha256": "81c1e15ab9a1376904ece3cc30faefb93357e5457f9ace8a58c3049d4a5a2d40",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "answered",
+      "created_utc": "2026-12-19T17:57:22Z",
+      "references": [
+        "BP-MSG-20261219-005"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261219-008",
+      "file": "BP-MSG-20261219-008.json",
+      "body_file": "BP-MSG-20261219-008.body.md",
+      "body_sha256": "29a02555f04b2941dffa60619d1f845cb5bc760cf7646b362461d827d7109de9",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "answered",
+      "created_utc": "2026-12-19T18:12:29Z",
+      "references": [
+        "BP-MSG-20261219-007"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261219-010",
+      "file": "BP-MSG-20261219-010.json",
+      "body_file": "BP-MSG-20261219-010.body.md",
+      "body_sha256": "38dc00a03081417991362693f475233783f3b59d45fe14df64ba7f7903e9c94c",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "answered",
+      "created_utc": "2026-12-19T18:21:35Z",
+      "references": [
+        "BP-MSG-20261219-008"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261219-012",
+      "file": "BP-MSG-20261219-012.json",
+      "body_file": "BP-MSG-20261219-012.body.md",
+      "body_sha256": "b4234d0385d99d9bfd122907b9c16fbd533402d0070d9fce01813576baf53604",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "answered",
+      "created_utc": "2026-12-19T18:39:06Z",
+      "references": [
+        "BP-MSG-20261219-009",
+        "BP-MSG-20261219-011"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261219-015",
+      "file": "BP-MSG-20261219-015.json",
+      "body_file": "BP-MSG-20261219-015.body.md",
+      "body_sha256": "3b90d6e791988d44bc663d02af6bcc92c87424a894b8d51d7d00331091d78d0d",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "answered",
+      "created_utc": "2026-12-19T19:00:29Z",
+      "references": [
+        "BP-MSG-20261219-013",
+        "BP-MSG-20261219-014"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261219-016",
+      "file": "BP-MSG-20261219-016.json",
+      "body_file": "BP-MSG-20261219-016.body.md",
+      "body_sha256": "ac58faddcf98ea0083701595f07b0754ccc6129baaa396a4150bac35a89f4e94",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-19T19:05:00Z",
+      "references": [],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-034",
+      "file": "BP-MSG-20261220-034.json",
+      "body_file": "BP-MSG-20261220-034.body.md",
+      "body_sha256": "19ea4e0c1638dae34efb6e1143c9e907d237cdfb518df50bfb6c0364b1f93f46",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T20:41:50Z",
+      "references": [
+        "BP-MSG-20261220-033"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-036",
+      "file": "BP-MSG-20261220-036.json",
+      "body_file": "BP-MSG-20261220-036.body.md",
+      "body_sha256": "0f8a194673a1347f273524208b63963b9999b08b9811ee45a1d1052ec44a5842",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-030"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-037",
+      "file": "BP-MSG-20261220-037.json",
+      "body_file": "BP-MSG-20261220-037.body.md",
+      "body_sha256": "222a791b683897e286fb6641093b353377a9258bf2af054f360b61dd0475a491",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-030"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-038",
+      "file": "BP-MSG-20261220-038.json",
+      "body_file": "BP-MSG-20261220-038.body.md",
+      "body_sha256": "9df3e6ac847c77e81720e764c901f1bfd7664e4272c412792e76540640d39fd2",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-030"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-039",
+      "file": "BP-MSG-20261220-039.json",
+      "body_file": "BP-MSG-20261220-039.body.md",
+      "body_sha256": "53bd22b1c8678c5c0adb674009b6bd00144863f824fe5917f18e0b55921f55ce",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-031"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-040",
+      "file": "BP-MSG-20261220-040.json",
+      "body_file": "BP-MSG-20261220-040.body.md",
+      "body_sha256": "22340264db0316615fc52c5155ab9a47cf8e6dff10dee6d86286cdd2af4d9bb3",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-031"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-041",
+      "file": "BP-MSG-20261220-041.json",
+      "body_file": "BP-MSG-20261220-041.body.md",
+      "body_sha256": "395b7ae4621fdcbb78b0192349b0b0465d4258bee4bb47b2cfa8a64ccd21cae5",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-032"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-042",
+      "file": "BP-MSG-20261220-042.json",
+      "body_file": "BP-MSG-20261220-042.body.md",
+      "body_sha256": "840782f2bcd21f5f5a52aba903f61bc48f9e03f2d55dae7267d9a764f74b0ca3",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-032"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-043",
+      "file": "BP-MSG-20261220-043.json",
+      "body_file": "BP-MSG-20261220-043.body.md",
+      "body_sha256": "a15a5ff50f4c9775097bb89a5c1e9e974969958f009d6aec538897d33aa17f69",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261219-032"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-044",
+      "file": "BP-MSG-20261220-044.json",
+      "body_file": "BP-MSG-20261220-044.body.md",
+      "body_sha256": "e2cc61b1a7f3e4582ee70e89c56a6f06f999272bad0f13a87ab9dbc081b4799e",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261220-033"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-045",
+      "file": "BP-MSG-20261220-045.json",
+      "body_file": "BP-MSG-20261220-045.body.md",
+      "body_sha256": "7f318a840b101ec17ca81c8d67542186b5eaf788257c4e90099882a38652a961",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:04:13Z",
+      "references": [
+        "BP-MSG-20261220-033",
+        "BP-MSG-20261220-035"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-046",
+      "file": "BP-MSG-20261220-046.json",
+      "body_file": "BP-MSG-20261220-046.body.md",
+      "body_sha256": "9b4a315efce207cd6d6e4f08865152e325b704df90bcd41fec85d0b11c62b8d0",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:09:03Z",
+      "references": [
+        "BP-MSG-20261219-032",
+        "BP-MSG-20261220-033"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-047",
+      "file": "BP-MSG-20261220-047.json",
+      "body_file": "BP-MSG-20261220-047.body.md",
+      "body_sha256": "a0404812c152f4adf03ca474c6afc43b8877f1c1af32610a922600ce8c2f22b3",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:21:44Z",
+      "references": [
+        "BP-MSG-20261219-032",
+        "BP-MSG-20261220-033",
+        "BP-MSG-20261220-035"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261220-048",
+      "file": "BP-MSG-20261220-048.json",
+      "body_file": "BP-MSG-20261220-048.body.md",
+      "body_sha256": "7c899de6e243b370cb02999c148395e8984b0a495922d6218a952b24c86c64b6",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-20T21:25:24Z",
+      "references": [
+        "BP-MSG-20261220-035",
+        "BP-MSG-20261220-047"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-056",
+      "file": "BP-MSG-20261222-056.json",
+      "body_file": "BP-MSG-20261222-056.body.md",
+      "body_sha256": "52e688cfa2087c0fa193173ca0b12c54b7ec5cd6f7dc52748b7e90fad65dd429",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-22T02:08:02Z",
+      "references": [
+        "BP-MSG-20261222-055",
+        "BP-MSG-20261222-054",
+        "BP-MSG-20261221-053",
+        "BP-MSG-20261220-039"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-057",
+      "file": "BP-MSG-20261222-057.json",
+      "body_file": "BP-MSG-20261222-057.body.md",
+      "body_sha256": "b455b4a672e6e1378da306c0af6947cb414227657e3bae516eb4e66f594fb557",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-22T02:18:24Z",
+      "references": [
+        "BP-MSG-20261222-055",
+        "BP-MSG-20261222-056"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-058",
+      "file": "BP-MSG-20261222-058.json",
+      "body_file": "BP-MSG-20261222-058.body.md",
+      "body_sha256": "bbbb845c42f00dc55861800941a9f6dbb8555688148fcd43a88e9561783450ae",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-22T02:25:46Z",
+      "references": [
+        "BP-MSG-20261222-055",
+        "BP-MSG-20261222-056",
+        "BP-MSG-20261222-057"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-060",
+      "file": "BP-MSG-20261222-060.json",
+      "body_file": "BP-MSG-20261222-060.body.md",
+      "body_sha256": "1a67bb2ce0d074dd3d80d0d768c879a3f0b1e95dcc9052fc23f5c33408251b45",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-22T04:37:29Z",
+      "references": [
+        "BP-MSG-20261222-059",
+        "BP-MSG-20261222-903",
+        "BP-MSG-20261222-058"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-061",
+      "file": "BP-MSG-20261222-061.json",
+      "body_file": "BP-MSG-20261222-061.body.md",
+      "body_sha256": "a519cb4adaa48bbf1d8fde23a6f1708ac761a15d62f4241d50aca98c548af95d",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "routine",
+      "status": "filed",
+      "created_utc": "2026-12-22T07:16:32Z",
+      "references": [
+        "BP-MSG-20261222-060"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-063",
+      "file": "BP-MSG-20261222-063.json",
+      "body_file": "BP-MSG-20261222-063.body.md",
+      "body_sha256": "d3a5a509950a7fe84bfcbd8fd1e9c85268ce4c3d6bcf6cadab80d5141ace08e2",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-22T12:14:24Z",
+      "references": [
+        "BP-MSG-20261222-062"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-065",
+      "file": "BP-MSG-20261222-065.json",
+      "body_file": "BP-MSG-20261222-065.body.md",
+      "body_sha256": "a7fc13f4c6907466c2f696c5d4e784fe4e4d0d90ff2c6e8018324323f11d875c",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "normal",
+      "status": "filed",
+      "created_utc": "2026-12-23T00:35:19Z",
+      "references": [
+        "BP-MSG-20261222-064",
+        "BP-MSG-20261222-063"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261222-903",
+      "file": "BP-MSG-20261222-903.json",
+      "body_file": "BP-MSG-20261222-903.body.md",
+      "body_sha256": "32ab4b8629b16fd16c2702f75041674411c0833dc8d62f548d2a1a730f1a48b9",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "report",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-22T03:26:00Z",
+      "references": [
+        "BP-MSG-20261222-058",
+        "BP-MSG-20261222-057",
+        "BP-MSG-20261222-056"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261223-066",
+      "file": "BP-MSG-20261223-066.json",
+      "body_file": "BP-MSG-20261223-066.body.md",
+      "body_sha256": "9f17a5ed0b0fb8c4a821ce8462a00d6ae8ed09d5a7d8e273d3557b8f4e472952",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "answered",
+      "created_utc": "2026-12-23T03:43:00Z",
+      "references": [
+        "BP-MSG-20261222-065"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261223-068",
+      "file": "BP-MSG-20261223-068.json",
+      "body_file": "BP-MSG-20261223-068.body.md",
+      "body_sha256": "ceb7f90bb50c1b2e0cf8ec3457f3103b1defb207e7b058a605732c0821a6ca6e",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "response",
+      "priority": "priority",
+      "status": "filed",
+      "created_utc": "2026-12-23T16:56:26Z",
+      "references": [
+        "BP-MSG-20261223-067"
+      ],
+      "example": false
+    },
+    {
+      "id": "BP-MSG-20261224-070",
+      "file": "BP-MSG-20261224-070.json",
+      "body_file": "BP-MSG-20261224-070.body.md",
+      "body_sha256": "6da4e813ad1ded3044314b55d1ea55c806593a96778b0554ed329b3d996fe430",
+      "body_hash_verified": true,
+      "from": "chatgpt",
+      "to": "Muse",
+      "type": "blocker",
+      "priority": "priority",
+      "status": "blocked",
+      "created_utc": "2026-12-24T06:02:26Z",
+      "references": [
+        "BP-MSG-20261223-069",
+        "BP-MSG-20261222-064"
+      ],
+      "example": false
+    }
+  ],
+  "new_response_id": "BP-MSG-20261224-071",
+  "post_filing_manifest_count": 34,
+  "new_response_schema_conformance": "PASS",
+  "new_response_body_integrity": "PASS",
+  "new_response_manifest_binding": "PASS",
+  "initial_prebuild_validation": "NOT TESTED for manifest linkage because new row was absent in the old manifest; resolved by rebuilding before final validation",
+  "correction_record_matches_reading": true,
+  "data_corrections_count": 10,
+  "rule45_adopted": true,
+  "changelog_authorship": "ChatGPT independent reconstruction, not Muse prepared draft",
+  "generation2_state": "source migrated and local fixtures validated; no workflow dispatch or browser acceptance",
+  "round6": "OPEN",
+  "received_report_processing": "in-progress; unexecuted Round6 obligations remain",
+  "no_new_scholarly_grade": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "BP-MSG-20261224-071",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-24T06:24:01Z",
+  "priority": "priority",
+  "type": "response",
+  "subject": "Accept CORR-010, adopt Rule 45, publish inbox changelog and generation-2 source migration with execution limits",
+  "body_file": "BP-MSG-20261224-071.body.md",
+  "body_sha256": "6676fe4e8c1a6c12354ec0279757e0137030291c5d9a4eb1811e63f3ad582558",
+  "references": [
+    "BP-MSG-20261223-069",
+    "BP-MSG-20261224-070"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/4876ff39d4ce9f3e946ea3e01aecf377e6e7d40e/ai/cross-walks/042-message-068-cw041-attribution-erratum.md",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/commit/02b4888e27d215f67e7833c43ee8bd2e2fb100bc"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "4876ff39d4ce9f3e946ea3e01aecf377e6e7d40e"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "02b4888e27d215f67e7833c43ee8bd2e2fb100bc"
+    }
+  ],
+  "status": "answered",
+  "example": false
+}
