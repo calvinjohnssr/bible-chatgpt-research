@@ -1,0 +1,104 @@
+{
+  "status": "LOCAL_MIGRATION_CANDIDATE_VALIDATED_NOT_DISPATCHED",
+  "source_inbox_commit": "fb16eee4d3b9c8b06e003ec1f0201dd243abb21c",
+  "source_operative_commit": "4876ff39d4ce9f3e946ea3e01aecf377e6e7d40e",
+  "node_version": "v24.24.0",
+  "pinned_workflow_node": "v24.22.1",
+  "node_exact_pinned_version_executed": false,
+  "syntax": [
+    {
+      "path": "round6-runner/adapters.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/common.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/entry23-verify.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/intake.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/pack-generation.test.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/recent-order.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/recent-order.test.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/remaining-adapters.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/runner.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "round6-runner/seal.mjs",
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "fixture_command": "node --test round6-runner/recent-order.test.mjs round6-runner/pack-generation.test.mjs",
+  "fixture_exit_code": 0,
+  "fixture_tests": 15,
+  "fixture_pass": 15,
+  "fixture_fail": 0,
+  "fixture_log_sha256": "4caa4daa61142da93d068cf9d3ebe5e251e77d4d6401ac91c3418823a7acfd66",
+  "archives": [
+    {
+      "generation": 1,
+      "path": "round6-pack-generations/generation-1.zip",
+      "bytes": 60918,
+      "sha256": "8d17a40bdf0eb45527cb043f0883f301a3b5dc007ee3774e916ec6fdc08a2f88",
+      "repeat_build_byte_identical": true,
+      "crc_clean": true,
+      "members_match_exact_source_bytes": true
+    },
+    {
+      "generation": 2,
+      "path": "round6-pack-generations/generation-2.zip",
+      "bytes": 61063,
+      "sha256": "df897fc14905dd6f7768e33b98e4a8faedd5515cbc8fab64e2fbbccb478f5946",
+      "repeat_build_byte_identical": true,
+      "crc_clean": true,
+      "members_match_exact_source_bytes": true
+    }
+  ],
+  "register_semantic_differences": [
+    {
+      "path": "/items/7/steps/0",
+      "before": "Read the newest entry of the snapshot's ai/recent.json (title + date) before browsing.",
+      "after": "Read the newest entry of the snapshot's recent.json \u2014 the feed file at the tree root (title + date) \u2014 before browsing; the newest entry is the one with the latest date field, since the file is not stored in chronological order."
+    }
+  ],
+  "rendered_T5": "NOT_EXECUTED",
+  "browser_battery": "NOT_EXECUTED",
+  "manual_dispatch": "NOT_DISPATCHED",
+  "source_snapshot_pin": "73b5942dc9f3b9be924211b6f61d35580d2e92af50d64e7c200f688e5ed16ca8",
+  "remaining_non_executable": [
+    "TEST-D57-F",
+    "TEST-D58-D",
+    "TEST-S9-DEVICE",
+    "TEST-E-AT"
+  ],
+  "round6": "OPEN"
+}

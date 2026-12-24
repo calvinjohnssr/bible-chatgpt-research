@@ -1,0 +1,860 @@
+{
+  "class_rule": "One class closes no other. A class-B result is never reported as class C, D, E or F. Items a headless runner cannot execute are carried in this register with executable_in_runner=false and a reason; they are never dropped and never marked passed.",
+  "controls": [
+    {
+      "class": "B",
+      "definition": "A harness-supplied fixture page (NOT part of the snapshot) containing a fixed-width 1200px element, served beside the snapshot during the run. TEST-S9-OVERFLOW's measurement procedure is executed against it at viewport 390.",
+      "executable_in_runner": true,
+      "id": "CTRL-NEG-OVERFLOW",
+      "kind": "positive control (deliberately failing; must be DETECTED)",
+      "pass_criteria": [
+        "The harness reports FAIL for the fixture page. If it reports PASS, the harness is broken and the entire run is INVALID, whatever the snapshot results say."
+      ]
+    },
+    {
+      "class": "B",
+      "definition": "The harness requests a deliberately nonexistent path from the snapshot server (e.g. /__control_no_such_page__.html).",
+      "executable_in_runner": true,
+      "id": "CTRL-NEG-404",
+      "kind": "positive control (deliberately failing; must be DETECTED)",
+      "pass_criteria": [
+        "The harness records HTTP 404 and does not treat the response as page content. A harness that reports the 404 body as a loadable page invalidates the run."
+      ]
+    },
+    {
+      "class": "B",
+      "definition": "Load the snapshot's index.html at 1440px and assert the filed static preconditions in rendered form: exactly one topbar before <main>, brand text present, skip link present as first focusable, drawer present and closed, one-liner present. (Rendered counterpart of regression checks 20/22, whose class-A result on any publishable generation is PASS.)",
+      "executable_in_runner": true,
+      "id": "CTRL-POS-SMOKE",
+      "kind": "known passing control",
+      "pass_criteria": [
+        "All assertions pass. Failure means harness or snapshot-intake fault, NOT a site finding: the run stops and reports the control failure before any item results are read."
+      ]
+    }
+  ],
+  "counts": {
+    "controls_total": 3,
+    "executable_by_class": {
+      "B": 25
+    },
+    "executable_in_runner": 25,
+    "not_executable": 4,
+    "not_executable_by_class": {
+      "D": 2,
+      "E": 1,
+      "F": 1
+    },
+    "register_items_total": 29
+  },
+  "items": [
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry per width",
+        "viewport screenshot per width (PNG)",
+        "full-page screenshot at 390 and 1440",
+        "measurements JSON (bounding boxes)"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-D56",
+      "name": "Rendered first-screen information visibility (homepage)",
+      "pass_criteria": [
+        "At every width: exactly one topbar precedes <main>; the one-liner is fully inside the first viewport (its bounding box bottom <= viewport height).",
+        "At phone widths (320/375/390): the Book of Giants card heading and at least its first body line are inside the first viewport; the latest-study card heading is inside or begins within the first viewport (the V-18 device evidence is the reference shape).",
+        "No horizontal overflow at any width (scrollWidth <= innerWidth + 1).",
+        "Zero console errors; zero failed requests for same-origin resources."
+      ],
+      "prior_state": "Class A halves PASS (regression checks 20/21). Class D: FAIL on Entry 12 generation (V-17), PASS on Entry 13 generation, homepage first-screen scope only (V-18). Classes B/C OPEN. This item executes the class-B half only.",
+      "source": "CG-D56 (design-change register Cycle 17); CW034 \u00a76; APR-015 \u00a79 viewport matrix",
+      "steps": [
+        "For each viewport width W (deviceScaleFactor 1, height 800 for W>=768 else 844): load index.html from the snapshot server.",
+        "Wait for network idle; record any console errors and failed requests.",
+        "Measure: (a) bounding box of the topbar element; (b) document scrollWidth vs innerWidth; (c) position of the plain-English one-liner element (the filed first-screen statement, regression check 20's target); (d) position of the first featured reading card (Book of Giants) and the latest-study card; (e) whether any element of the project apparatus (ledgers/apparatus blocks that follow the featured cards in source order) intrudes above the first featured card.",
+        "Capture a full-viewport screenshot and a full-page screenshot at each width."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        320,
+        375,
+        390,
+        540,
+        768,
+        1024,
+        1440,
+        1920
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry per page",
+        "metadata extraction JSON"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-D57-B",
+      "name": "Share-card metadata rendering \u2014 class-B surrogate for TEST-D57",
+      "pass_criteria": [
+        "Every page carries a complete OG/Twitter block (no empty values).",
+        "og-image.png returns 200 and decodes at 1200x630 on every page that references it."
+      ],
+      "source": "CG-D57 (Cycle 17); CW034 \u00a76",
+      "steps": [
+        "For each page: load it; read og:title, og:description, og:image, og:url, twitter:card from the DOM.",
+        "Fetch the og:image URL from the snapshot server in the browser context; assert HTTP 200 and that the image decodes with natural size 1200x630.",
+        "Assert og:url is present and the canonical link matches the page's own published path form."
+      ],
+      "surrogate_for": "TEST-D57-F",
+      "surrogate_warning": "This item verifies that each page's OG/Twitter/canonical block renders and that og-image.png loads and decodes in a browser. It is NOT a social-platform preview and does NOT close TEST-D57's class-F half, which stays OPEN.",
+      "target_pages": "all pages in the run inventory"
+    },
+    {
+      "class": "F",
+      "evidence_outputs": [],
+      "executable_in_runner": false,
+      "id": "TEST-D57-F",
+      "name": "Social sharing verification \u2014 actual platform preview rendering",
+      "not_executable_reason": "Requires real social-platform accounts and each platform's own preview renderer (e.g. Facebook Sharing Debugger / a live share). No platform accounts exist inside a CI runner, and APR-018 forbids production credentials in the workflow. OPEN under any infrastructure available to either side; the class-B surrogate TEST-D57-B does not substitute for it.",
+      "pass_criteria": [],
+      "prior_state": "Metadata half class-A verified (regression check 18). Class F OPEN, never marked passed.",
+      "source": "CG-D57 (Cycle 17); CW034 \u00a76 (stated plainly there: the Actions route cannot execute class F either)",
+      "steps": [],
+      "target_pages": [
+        "index.html",
+        "giants.html",
+        "studies/014-torah-five-books-witnesses.html"
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshot on arrival at 390px",
+        "click-path log"
+      ],
+      "executable_in_runner": true,
+      "human_half": "TEST-D58-D",
+      "id": "TEST-D58-T1",
+      "name": "Reader task 1 \u2014 read the Book of Giants (scripted half)",
+      "pass_criteria": [
+        "Target reached in <= 2 link activations from the homepage (the filed two-tap discipline, regression check 21).",
+        "Content assertions hold at both viewports.",
+        "Zero console errors en route."
+      ],
+      "source": "CG-D58 (Cycle 17, task definitions as filed by ChatGPT); CW034 \u00a76",
+      "steps": [
+        "Load index.html. Using visible link activation only (no direct URL entry, no search), follow the Book of Giants entrance.",
+        "Count link activations from the homepage to arrival.",
+        "On arrival assert: URL is giants.html; the page heading identifies the Book of Giants; the reading/edition entrance or its filed not-yet-built statement is visible without scrolling at 390px OR reachable by the page's own first-screen link."
+      ],
+      "target_pages": [
+        "index.html",
+        "giants.html"
+      ],
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshot on arrival at 390px",
+        "click-path log"
+      ],
+      "executable_in_runner": true,
+      "human_half": "TEST-D58-D",
+      "id": "TEST-D58-T2",
+      "name": "Reader task 2 \u2014 find the Torah study (scripted half)",
+      "pass_criteria": [
+        "Reached in <= 2 activations.",
+        "Title and claim-table assertions hold.",
+        "Zero console errors en route."
+      ],
+      "source": "CG-D58; CW034 \u00a76",
+      "steps": [
+        "Load index.html. By visible link activation only, navigate to the Torah study (Study 014) article.",
+        "Count activations; on arrival assert the article title identifies the Torah / Five Books study and the claim table with S014 claim IDs is present in the DOM."
+      ],
+      "target_pages": [
+        "index.html",
+        "studies/014-torah-five-books-witnesses.html"
+      ],
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshot of the Aleppo section at 390px",
+        "click-path log"
+      ],
+      "executable_in_runner": true,
+      "human_half": "TEST-D58-D",
+      "id": "TEST-D58-T3",
+      "name": "Reader task 3 \u2014 why is Aleppo incomplete (scripted half)",
+      "pass_criteria": [
+        "Article reached in <= 2 activations from homepage; Aleppo section reachable via in-page anchor.",
+        "All four category labels and both figure pairs present in rendered text."
+      ],
+      "source": "CG-D58; CW034 \u00a76; Study 014 \u00a74.2 as filed",
+      "steps": [
+        "Load index.html. By visible link activation only, reach the Torah study; then use the article's own in-page navigation/anchors to reach the Aleppo Codex section (\u00a74.2).",
+        "Assert the section exists, carries the four filed evidence categories (missing leaves / recovered fragments / photographs / reconstruction), and prints the surviving-leaf figures on both counting bases (294/487 and 295/491) \u2014 the study's filed text, checked as rendered DOM text."
+      ],
+      "target_pages": [
+        "index.html",
+        "studies/014-torah-five-books-witnesses.html"
+      ],
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshots before/after the control activation at 390px",
+        "click-path log"
+      ],
+      "executable_in_runner": true,
+      "human_half": "TEST-D58-D",
+      "id": "TEST-D58-T4",
+      "name": "Reader task 4 \u2014 compare witnesses (scripted half)",
+      "pass_criteria": [
+        "Explorer reached in <= 2 activations.",
+        "Two-witness comparison content present; one interactive control demonstrably works."
+      ],
+      "source": "CG-D58; CW034 \u00a76; Round 5 evidence explorers (CW035)",
+      "steps": [
+        "Load index.html. By visible link activation only, reach a passage explorer (1 John 5 or Mark 16).",
+        "Assert the explorer presents at least two named witnesses side by side (e.g. Sinaiticus and Vaticanus for 1 John 5) with their claim/verdict pairs rendered.",
+        "Activate one explorer control (witness toggle / claim-pair expander) and assert the displayed content changes accordingly."
+      ],
+      "target_pages": [
+        "index.html",
+        "evidence/1john5-explorer.html",
+        "evidence/mark16-explorer.html"
+      ],
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshot of the What's new block at 390px"
+      ],
+      "executable_in_runner": true,
+      "human_half": "TEST-D58-D",
+      "id": "TEST-D58-T5",
+      "name": "Reader task 5 \u2014 find the latest change (scripted half)",
+      "pass_criteria": [
+        "Homepage first What's-new entry == newest recent.json entry.",
+        "Progress page heads with the same entry; provenance link resolves."
+      ],
+      "source": "CG-D58; CW034 \u00a76; CG-D61 (change-ledger provenance)",
+      "steps": [
+        "Read the newest entry of the snapshot's ai/recent.json (title + date) before browsing.",
+        "Load index.html; assert the What's new block's first entry matches that title.",
+        "Follow the What's new / Progress entrance to progress.html; assert the same entry heads the full ledger there and its provenance link resolves within the snapshot (HTTP 200)."
+      ],
+      "target_pages": [
+        "index.html",
+        "progress.html"
+      ],
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "D",
+      "evidence_outputs": [],
+      "executable_in_runner": false,
+      "id": "TEST-D58-D",
+      "name": "Reader task completion \u2014 human half (all five tasks with real readers)",
+      "not_executable_reason": "Task completion as filed is a human-usability measure (a real reader finding and understanding the material, timed, on a real device). A scripted browser can only verify reachability and content presence (TEST-D58-T1..T5). Scripted success is not reader success and is never reported as it. OPEN until executed with human readers on physical devices.",
+      "pass_criteria": [],
+      "prior_state": "No task yet executed as a test by either side in any class above A.",
+      "source": "CG-D58; APR-015 \u00a79 (classes never substituted)",
+      "steps": [],
+      "target_pages": [
+        "index.html"
+      ]
+    },
+    {
+      "class": "B",
+      "derivation_note": "The original per-item texts of TEST-SIDEBAR-01..10 were not recovered on-channel (BP-MSG-20261220-043 records the gap expressly). Items 01-10 in this register are Muse's operationalizations derived from the filed build facts (CW028 \u00a72.1) and the class-A preconditions (regression check 22). They are labelled DERIVED wherever reported and must be reconciled against ChatGPT's originals if those are filed. See GAPS.md G-1.",
+      "evidence_outputs": [
+        "results entry per page",
+        "screenshot at 390px"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-01",
+      "name": "Drawer closed by default; content begins under the topbar",
+      "pass_criteria": [
+        "Drawer closed on load on every target page.",
+        "No layout space consumed by the closed drawer; first heading in first viewport at 390px."
+      ],
+      "source": "DERIVED \u2014 see derivation_note",
+      "steps": [
+        "Load each page; assert the drawer element is in its closed state (checkbox unchecked) and off-canvas (its bounding box entirely outside the viewport or visibility-hidden per the build's CSS).",
+        "Assert <main>'s first heading appears within the first viewport height at 390px with the drawer closed."
+      ],
+      "target_pages": [
+        "index.html",
+        "studies/014-torah-five-books-witnesses.html",
+        "giants.html"
+      ],
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshot with drawer open at 390px"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-02",
+      "name": "Menu control opens the drawer",
+      "pass_criteria": [
+        "Drawer opens on Menu activation at both widths.",
+        "Drawer content visible and not clipped by the viewport."
+      ],
+      "source": "DERIVED \u2014 see TEST-SIDEBAR-01 derivation_note",
+      "steps": [
+        "Load index.html; click/tap the topbar Menu control (the drawer checkbox's label).",
+        "Assert the checkbox becomes checked and the drawer is on-canvas and visible, with its first group heading readable."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-03",
+      "name": "Drawer closes via its close control and via the Menu toggle",
+      "pass_criteria": [
+        "Both close paths restore the closed state.",
+        "Page content position/scroll is undisturbed after close."
+      ],
+      "source": "DERIVED",
+      "steps": [
+        "Open the drawer (per TEST-SIDEBAR-02); activate the drawer's close control; assert closed state restored.",
+        "Re-open; activate the Menu control again; assert the toggle closes the drawer."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        390
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshot, JS disabled, drawer open"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-04",
+      "name": "Drawer works with JavaScript disabled",
+      "pass_criteria": [
+        "Open, group expansion, link navigation and close all function with JS disabled."
+      ],
+      "source": "DERIVED; build fact CW028 \u00a72.1 (hidden-checkbox mechanism, works with JS disabled)",
+      "steps": [
+        "Open a context with JavaScript disabled; load each page.",
+        "Activate the Menu label; assert the drawer opens. Activate a drawer group <details> and a drawer link; assert navigation occurs.",
+        "Close the drawer via its label control."
+      ],
+      "target_pages": [
+        "index.html",
+        "studies/014-torah-five-books-witnesses.html"
+      ],
+      "viewports_css_px": [
+        390
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "focus-order log",
+        "screenshot with focus on Menu"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-05",
+      "name": "Keyboard operation: Menu reachable and operable; focus visible",
+      "pass_criteria": [
+        "Menu reachable by keyboard within the first 6 Tab stops (skip link first, per the CW036 build).",
+        "Focus indicator visible.",
+        "Keyboard activation opens the drawer."
+      ],
+      "source": "DERIVED; APR-015 \u00a79 keyboard case",
+      "steps": [
+        "Load index.html; starting from the top of the page, Tab forward and log the focus order until the Menu control is focused (record the number of stops).",
+        "Assert a visible focus indicator on the Menu control (computed outline/box-shadow differs from the unfocused state, or the project's :focus-visible style applies).",
+        "Activate the Menu control with Space/Enter as its element type supports; assert the drawer opens."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-06",
+      "name": "Escape dismisses the drawer (JS enhancement)",
+      "pass_criteria": [
+        "Escape closes the drawer."
+      ],
+      "source": "DERIVED; build fact CW028 \u00a72.1 (nav.js Escape dismissal)",
+      "steps": [
+        "Open the drawer with JS enabled; press Escape; assert the drawer closes and the checkbox is unchecked."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "activeElement log"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-07",
+      "name": "Focus management on open and close (JS enhancement)",
+      "pass_criteria": [
+        "Focus moves into the drawer on open and returns to the Menu control on close."
+      ],
+      "source": "DERIVED; build fact CW028 \u00a72.1 (nav.js focus management)",
+      "steps": [
+        "Focus the Menu control; open the drawer by keyboard; record document.activeElement \u2014 assert focus has moved into the drawer (the close control or first drawer element).",
+        "Close with Escape; assert focus returns to the Menu control."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "screenshot with a group expanded"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-08",
+      "name": "Drawer groups are <details>, closed by default, expandable",
+      "pass_criteria": [
+        "All groups closed by default.",
+        "Expansion reveals working links."
+      ],
+      "source": "DERIVED; build fact CW028 \u00a72.1 (CG-D86 groups as native <details>)",
+      "steps": [
+        "Open the drawer; assert every catalogue group is a <details> element without the open attribute.",
+        "Expand the Biblical Studies group; assert its study links become visible and clickable; follow one and assert navigation."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        390
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-09",
+      "name": "Current page is marked in the drawer (aria-current)",
+      "pass_criteria": [
+        "Exactly one aria-current=\"page\" per page, pointing at the page itself."
+      ],
+      "source": "DERIVED; build fact CW028 \u00a72.1 (aria-current=\"page\" marking)",
+      "steps": [
+        "Load each page; open the drawer; assert exactly one drawer link carries aria-current=\"page\" and that its href resolves to the loaded page."
+      ],
+      "target_pages": [
+        "studies/014-torah-five-books-witnesses.html",
+        "giants.html"
+      ],
+      "viewports_css_px": [
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "measurements JSON",
+        "drawer link inventory JSON"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-SIDEBAR-10",
+      "name": "Touch targets, independent drawer scrolling, full destination inventory",
+      "pass_criteria": [
+        "Primary controls >= 44px tall.",
+        "Drawer scrolls independently to its last group.",
+        "Drawer link inventory covers the full page inventory."
+      ],
+      "source": "DERIVED; build facts CW028 \u00a72.1 (>=44px targets, independent scrolling, every destination preserved)",
+      "steps": [
+        "Open the drawer; measure the bounding boxes of the Menu control, the close control, group summaries and a sample of drawer links \u2014 assert height >= 44px for primary controls.",
+        "Scroll the drawer container to its bottom; assert the underlying page scroll position is unchanged and the last catalogue group is reachable.",
+        "Extract every drawer link href; compare against the run's page inventory \u2014 assert every filed destination (shell pages, study articles, evidence pages) is reachable from the drawer."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        390
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results matrix (page x width)",
+        "offender list on failure",
+        "screenshot on failure"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-OVERFLOW",
+      "name": "APR-015 \u00a79 battery \u2014 horizontal overflow, all pages, full viewport matrix",
+      "pass_criteria": [
+        "No page overflows horizontally at any matrix width."
+      ],
+      "source": "APR-015 \u00a79; CW034 \u00a76",
+      "steps": [
+        "For each page x width: load; assert document.documentElement.scrollWidth <= innerWidth + 1.",
+        "On failure, record the widest offending elements (selector + bounding box) for diagnosis."
+      ],
+      "target_pages": "all pages in the run inventory",
+      "viewports_css_px": [
+        320,
+        375,
+        390,
+        540,
+        768,
+        1024,
+        1440,
+        1920
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry per page",
+        "broken-link list (empty on pass)"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-NAV",
+      "name": "APR-015 \u00a79 battery \u2014 navigation integrity in a rendered browser",
+      "pass_criteria": [
+        "Zero broken same-origin links anywhere.",
+        "Quick links present and resolving on every page."
+      ],
+      "source": "APR-015 \u00a79; CW034 \u00a76 (rendered counterpart of regression checks 5/21/22)",
+      "steps": [
+        "For each page: collect all same-origin link hrefs from topbar, drawer and body; request each through the browser context against the snapshot server; assert 200.",
+        "Assert the topbar's five quick links (Home, Book of Giants, Studies, Search, Progress) are present and resolve on every page."
+      ],
+      "target_pages": "all pages in the run inventory",
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "measurements JSON",
+        "screenshot of an article first screen at 320px"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-READ",
+      "name": "APR-015 \u00a79 battery \u2014 readability of the reading column",
+      "pass_criteria": [
+        "Measured typography matches the filed CG-D62 values within tolerance at every tested width."
+      ],
+      "source": "APR-015 \u00a79; CG-D62 (filed build values: article body 1.07rem/1.8 line-height, ~38rem reading measure)",
+      "steps": [
+        "On each article page, measure the first body paragraph: computed font-size, line-height ratio, and content-box width.",
+        "Assert font-size >= 16.7px equivalent (1.07rem at the 16px root) and line-height ratio >= 1.7 (filed: 1.8, tolerance for rounding).",
+        "Assert the reading measure <= 40rem at 1440px and == full available column at 320/390px (no squeezed column, no side rail \u2014 the filed desktop choice)."
+      ],
+      "target_pages": [
+        "studies/014-torah-five-books-witnesses.html",
+        "studies/008-erasmus-johannine-comma.html",
+        "index.html"
+      ],
+      "viewports_css_px": [
+        320,
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry per page",
+        "measurements JSON",
+        "screenshots of each diagram at 320px"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-IMG",
+      "name": "APR-015 \u00a79 battery \u2014 image and diagram legibility without pinch-to-zoom",
+      "pass_criteria": [
+        "All diagrams full-column at 320px with smallest text >= 12.5px.",
+        "All evidence images decode and fit the column.",
+        "Text equivalents present."
+      ],
+      "source": "APR-015 \u00a79; CG-D64 (filed: diagrams are vertical single-column SVGs at viewBox width 320; body text >= 12.5px at 320 CSS px; every diagram carries a text equivalent); CG-D63",
+      "steps": [
+        "For each inline SVG diagram: assert its rendered width == the reading-column width at 320px (full column, per the filed construction) and extract its smallest rendered text size \u2014 assert >= 12.5px at 320 CSS px.",
+        "For each evidence image: assert it loads (naturalWidth > 0), renders at column width without overflow, and its figure/evidence layers' text is present in the DOM.",
+        "Assert every diagram has a text equivalent in the DOM (adjacent text, <desc>, or aria-label as built)."
+      ],
+      "target_pages": [
+        "index.html",
+        "studies/008-erasmus-johannine-comma.html",
+        "studies/011-canon-list-comparison.html",
+        "giants.html",
+        "evidence/vaticanus-mark16.html",
+        "evidence/sinaiticus-1john5.html"
+      ],
+      "viewports_css_px": [
+        320,
+        390
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry per page",
+        "focus-order log"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-KBD",
+      "name": "APR-015 \u00a79 battery \u2014 full keyboard traversal",
+      "pass_criteria": [
+        "Skip link first and functional.",
+        "No keyboard trap and no focus on hidden drawer links.",
+        "Focus visible at every stop."
+      ],
+      "source": "APR-015 \u00a79; CW036 (skip link first-focusable, main tabindex=-1)",
+      "steps": [
+        "On each page: Tab from the top; assert the skip link is the first focusable element and is visually revealed on focus; activate it and assert focus lands on <main id=\"content\">.",
+        "Continue tabbing through the topbar and the article's first in-body link; log the full focus order for the first 25 stops; assert no focus is ever on an invisible/off-canvas element (the closed drawer's links must not be tabbable).",
+        "Assert every interactive element reached shows a visible focus indicator."
+      ],
+      "target_pages": [
+        "index.html",
+        "studies/014-torah-five-books-witnesses.html",
+        "search.html"
+      ],
+      "viewports_css_px": [
+        1440
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry",
+        "transition measurements JSON"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-RM",
+      "name": "APR-015 \u00a79 battery \u2014 reduced-motion behaviour",
+      "pass_criteria": [
+        "Under reduced-motion the drawer transition is suppressed/instant.",
+        "Content fully usable in both modes."
+      ],
+      "source": "APR-015 \u00a79; CW028 \u00a72.1 (reduced-motion support at source level)",
+      "steps": [
+        "Open a context with reducedMotion='reduce'; load index.html; open and close the drawer.",
+        "Sample the drawer's position during the transition (or read computed transition-duration): assert no non-instant animated slide \u2014 transition duration is 0s or the drawer reaches its final state without intermediate frames.",
+        "Repeat with reducedMotion='no-preference' as the contrast case and record the difference."
+      ],
+      "target_pages": [
+        "index.html"
+      ],
+      "viewports_css_px": [
+        390
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "results entry per page"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-NOJS",
+      "name": "APR-015 \u00a79 battery \u2014 no-JavaScript case",
+      "pass_criteria": [
+        "Primary reading content present without JS on every page.",
+        "Drawer function without JS is covered by TEST-SIDEBAR-04."
+      ],
+      "source": "APR-015 \u00a79; CW027/CW028 (static HTML parity by construction)",
+      "steps": [
+        "With JavaScript disabled, load each page; assert the page's filed main content is present in the rendered DOM (per page type: article claim table on study pages; the ten evidence layers on evidence pages; What's new entries on index).",
+        "Assert no page depends on JS for its primary reading content (search.html's interactive search is the filed exception \u2014 its static content must still render and the limitation is recorded, not failed)."
+      ],
+      "target_pages": "all pages in the run inventory",
+      "viewports_css_px": [
+        390
+      ]
+    },
+    {
+      "class": "B",
+      "evidence_outputs": [
+        "axe JSON per page",
+        "results summary entry"
+      ],
+      "executable_in_runner": true,
+      "id": "TEST-S9-AXE",
+      "name": "Automated accessibility scan \u2014 class-B surrogate, NOT class E",
+      "pass_criteria": [
+        "Zero critical or serious violations. Moderate/minor violations are reported as findings, not silently passed."
+      ],
+      "source": "APR-015 \u00a79 (accessibility case); CG-D49 (accessibility must be TESTED, not asserted)",
+      "steps": [
+        "For each page: run axe-core (pinned version, runbook \u00a71) with the WCAG 2.1 A/AA tag set; record violations by rule id, impact and node count.",
+        "Also record incomplete (needs-review) items separately \u2014 never merged into pass/fail."
+      ],
+      "surrogate_for": "TEST-E-AT",
+      "surrogate_warning": "An automated scan (axe-core) catches a subset of machine-checkable issues only. It is not a screen-reader pass and does NOT close the class-E item TEST-E-AT, which stays OPEN.",
+      "target_pages": "all pages in the run inventory",
+      "viewports_css_px": [
+        390,
+        1440
+      ]
+    },
+    {
+      "class": "D",
+      "evidence_outputs": [],
+      "executable_in_runner": false,
+      "id": "TEST-S9-DEVICE",
+      "name": "APR-015 \u00a79 battery \u2014 physical-device case (viewport matrix on real hardware)",
+      "not_executable_reason": "Class D is by definition a physical device in a human hand. A headless runner emulates viewports; emulation is class B and is never reported as class D. Executed to date only in part: TEST-D56's homepage scope PASS on Calvin's iPhone against the Entry 13 generation (V-18); the Entry 12 generation FAILED (V-17). The full matrix on device remains OPEN.",
+      "pass_criteria": [],
+      "prior_state": "Partial (homepage first screen, one device, one generation). Remainder OPEN.",
+      "source": "APR-015 \u00a79; verification classes as filed (CW034 \u00a76)",
+      "steps": [],
+      "target_pages": [
+        "index.html"
+      ]
+    },
+    {
+      "class": "E",
+      "evidence_outputs": [],
+      "executable_in_runner": false,
+      "id": "TEST-E-AT",
+      "name": "Assistive-technology pass (screen reader traversal)",
+      "not_executable_reason": "Requires a human tester driving a real screen reader (NVDA/JAWS/VoiceOver) and judging the reading experience. No runner in the CG-GR-01B bounds (free GitHub Actions, headless Chromium, no production credentials) provides this. The automated surrogate TEST-S9-AXE does not substitute. OPEN.",
+      "pass_criteria": [],
+      "prior_state": "Never executed by either side.",
+      "source": "APR-015 \u00a79; CG-D49",
+      "steps": [],
+      "target_pages": [
+        "index.html",
+        "studies/014-torah-five-books-witnesses.html"
+      ]
+    }
+  ],
+  "pack": "round6-browser-verification-pack",
+  "pack_version": "1.0",
+  "page_inventory": {
+    "evidence_pages": [
+      "evidence/sinaiticus-1john5.html",
+      "evidence/vaticanus-1john5.html",
+      "evidence/vaticanus-mark16.html",
+      "evidence/1john5-explorer.html",
+      "evidence/mark16-explorer.html"
+    ],
+    "note": "Inventory as of the Entry 21 generation (29 pages). A run re-derives the inventory from the snapshot it is given; pages added by later generations are picked up by the all-pages items (B-OVERFLOW, B-NAV, TEST-D57-B) automatically.",
+    "shell_pages": [
+      "index.html",
+      "giants.html",
+      "overview.html",
+      "progress.html",
+      "search.html",
+      "docs.html",
+      "glossary.html",
+      "security.html",
+      "ai.html",
+      "404.html"
+    ],
+    "study_articles": [
+      "studies/001-enoch-and-the-canon.html",
+      "studies/002-conspiracy-starters.html",
+      "studies/003-language-writing-abraham.html",
+      "studies/004-jubilees-and-the-canon.html",
+      "studies/005-jasher-lost-and-later.html",
+      "studies/006-luke-22-43-44-dossier.html",
+      "studies/007-abraham-ur-dossier.html",
+      "studies/008-erasmus-johannine-comma.html",
+      "studies/009-ending-of-mark.html",
+      "studies/010-pericope-adulterae.html",
+      "studies/011-canon-list-comparison.html",
+      "studies/012-geneva-bible-1560.html",
+      "studies/013-ethiopian-bible-81-books.html",
+      "studies/014-torah-five-books-witnesses.html"
+    ]
+  },
+  "prepared_by": "Muse (publisher side), Bible Project",
+  "prepared_date": "2026-12-21",
+  "snapshot_input": {
+    "pin_definition": "SHA-256 of ai/manifest.json in the snapshot tree, as recorded in publication.json source_revision.manifest_sha256 of the same generation. Hash-family note (per ChatGPT's CW032 disposition \u00a75): this is a library manifest SHA-256, NOT a Git commit SHA-1; the two families are never conflated in results.",
+    "pin_example_last_verified": "0ef07bc5a6250ba3883acca094869c351c4731cc3ad31a67d9af3114511383ad (Entry 17 generation, 174 ai-library files; the pin re-bases mechanically onto each new verified generation \u2014 a run records the pin it was actually given)",
+    "pin_name": "ai-library manifest digest",
+    "serving": "The snapshot tree is served over local HTTP (never file://) by a static server rooted at the tree, on an ephemeral localhost port. Clean-URL behaviour of the production hosts is NOT reproduced locally; tests address pages by their literal .html paths (GitHub Pages form).",
+    "tree_scope_note": "ai/manifest.json covers the ai/ library subtree only. The HTML shell pages are NOT in that manifest. Intake therefore also computes a full-tree inventory (path, bytes, SHA-256 for every file in the snapshot) and binds it into the results as tree_inventory_sha256; the ai/ subtree must additionally match the pinned manifest entry-for-entry. See runbook.md \u00a72 and GAPS.md G-3."
+  },
+  "source_register": "Cross-Walk 034 \u00a76 (pinned Round 6 acceptance-test register), APR-015 \u00a79 acceptance battery, APR-018 (CG-GR-01B bounds)",
+  "status": "DRAFT \u2014 prepared in the prep lane; not yet filed in the operative record, not yet executed",
+  "verification_classes": {
+    "A": "source/static inspection",
+    "B": "revision-pinned local browser (snapshot served locally, headless Chromium)",
+    "C": "live-host browser",
+    "D": "physical device",
+    "E": "assistive technology",
+    "F": "social-platform preview"
+  }
+}

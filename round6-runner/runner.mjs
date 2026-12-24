@@ -6,14 +6,14 @@ import axe from 'axe-core';
 import {buildAdapters} from './adapters.mjs';
 import {remainingAdapters} from './remaining-adapters.mjs';
 import {createRequire} from 'node:module';
-import {H,atomic,packHashes,intake} from './common.mjs';
+import {H,atomic,packHashes,packIdentity,intake} from './common.mjs';
 const require=createRequire(import.meta.url);
 const [rootArg,pin,outArg]=process.argv.slice(2),root=path.resolve(rootArg),out=path.resolve(outArg);
 const {reg,snap,all}=intake(root,pin,out);
 const known=new Set(all.map(x=>x.path));
 const pages=all.map(x=>x.path).filter(x=>/^(?:[^/]+|studies\/[^/]+|evidence\/[^/]+|investigations\/[^/]+)\.html$/.test(x));
 const start=Date.now(),utc=()=>new Date().toISOString();
-const result={pack:{name:reg.pack,version:reg.pack_version,file_hashes:packHashes},run:{started_utc:utc(),runner:process.env.RUNNER_NAME||'local',dispatch:'manual',snapshot_run_id:process.env.SNAPSHOT_RUN_ID||null,snapshot_artifact_id:process.env.SNAPSHOT_ARTIFACT_ID||null},toolchain:{node:process.versions.node,playwright:require('playwright/package.json').version,axe_core:require('axe-core/package.json').version,chromium:null},snapshot:snap,intake:{pin_match:true,ai_subtree_match:true,mismatches:[]},controls:[],items:[],summary:{}};
+const result={pack:{...packIdentity,name:reg.pack,version:reg.pack_version,file_hashes:packHashes},run:{started_utc:utc(),runner:process.env.RUNNER_NAME||'local',dispatch:'manual',snapshot_run_id:process.env.SNAPSHOT_RUN_ID||null,snapshot_artifact_id:process.env.SNAPSHOT_ARTIFACT_ID||null},toolchain:{node:process.versions.node,playwright:require('playwright/package.json').version,axe_core:require('axe-core/package.json').version,chromium:null},snapshot:snap,intake:{pin_match:true,ai_subtree_match:true,mismatches:[]},controls:[],items:[],summary:{}};
 const history=[];
 const provisionalAdapterIds=new Set(['TEST-D58-T1','TEST-D58-T2','TEST-D58-T3','TEST-D58-T4','TEST-D58-T5','TEST-S9-READ','TEST-S9-IMG','TEST-S9-KBD','TEST-S9-RM','TEST-S9-NOJS','TEST-D56','TEST-D57-B','TEST-S9-NAV',...Array.from({length:10},(_,j)=>'TEST-SIDEBAR-'+String(j+1).padStart(2,'0'))]);
 const pending=(item,reason)=>({id:item.id,class:item.class,outcome:'NOT_EXECUTED',reason,viewports_css_px:item.viewports_css_px||[],pages:Array.isArray(item.target_pages)?item.target_pages:pages,assertions:[],...(item.id.startsWith('TEST-SIDEBAR-')?{attribution:'DERIVED',derivation_note:item.derivation_note||item.source}:{})});
@@ -100,7 +100,7 @@ try{
   else if(Date.now()-start>23*60*1000)row=pending(item,'Wall-clock checkpoint cutoff');
   else try{const assertions=await adapters[item.id](item);if(!assertions.length)throw Error('empty assertions');row={...pending(item,''),outcome:assertions.every(a=>a.outcome==='PASS')?'PASS':'FAIL',assertions,adapter_status:provisionalAdapterIds.has(item.id)?'PROVISIONAL_UNVALIDATED':'IMPLEMENTED_UNVALIDATED'};delete row.reason}
   catch(e){row=pending(item,'Incomplete adapter execution: '+String(e))}
-  result.items.push(row);history.push({id:item.id,completed_utc:utc(),outcome:row.outcome});save('results.partial.json',{snapshot:snap,items:result.items,history})
+  result.items.push(row);history.push({id:item.id,completed_utc:utc(),outcome:row.outcome});save('results.partial.json',{pack:result.pack,snapshot:snap,items:result.items,history})
  }
 }catch(e){infra=String(e)}
 finally{
@@ -108,6 +108,6 @@ finally{
  const seen=new Set(result.items.map(x=>x.id));for(const item of reg.items)if(!seen.has(item.id))result.items.push(pending(item,item.not_executable_reason||infra||'Not executed'));
  const counts=Object.fromEntries(['PASS','FAIL','NOT_EXECUTED'].map(k=>[k,result.items.filter(i=>i.outcome===k).length]));
  result.run.finished_utc=utc();result.summary={items_total:29,executed:counts.PASS+counts.FAIL,pass:counts.PASS,fail:counts.FAIL,not_executed:counts.NOT_EXECUTED,run_valid:valid,complete:valid&&counts.NOT_EXECUTED===4&&provisionalAdapterIds.size===0,infra_error:infra,adapter_coverage:Object.keys(adapters),provisional_adapter_ids:[...provisionalAdapterIds]};
- save('results.json',result);save('results.partial.json',{snapshot:snap,items:result.items,history});
+ save('results.json',result);save('results.partial.json',{pack:result.pack,snapshot:snap,items:result.items,history});
  if(!result.summary.complete||counts.FAIL||infra)process.exitCode=1;
 }

@@ -1,0 +1,23 @@
+✔ active pack binds generation 2 archive and 29-item register (3.210813ms)
+✔ generation 1 identity and files remain intact (0.61533ms)
+✔ replacing generation 2 register with generation 1 is rejected (4.192246ms)
+✔ wrong archive rejects even when active files are correct (1.02564ms)
+✔ parsed instants override lexical timezone ordering (1.771958ms)
+✔ winner invariant under reversal and rotation without input mutation (0.683373ms)
+✔ invalid timestamp anywhere rejects the feed (0.497211ms)
+✔ calendar rollover is rejected rather than silently normalized (0.221054ms)
+✔ explicit timezone and supported precision are required (0.332092ms)
+✔ valid leap day and milliseconds parse (0.127823ms)
+✔ equal latest timestamps reject without choosing by position (0.162476ms)
+✔ timezone aliases of the same latest instant are also ties (0.168735ms)
+✔ older ties do not obscure a unique latest entry (0.233303ms)
+✔ empty and malformed inputs reject (0.338892ms)
+✔ Entry 23 source feed hash and expected unique winner (1.93174ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.436271

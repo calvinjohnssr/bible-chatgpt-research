@@ -263,7 +263,7 @@
       ],
       "source": "CG-D58; CW034 \u00a76; CG-D61 (change-ledger provenance)",
       "steps": [
-        "Read the newest entry of the snapshot's ai/recent.json (title + date) before browsing.",
+        "Read the newest entry of the snapshot's recent.json — the feed file at the tree root (title + date) — before browsing; the newest entry is the one with the latest date field, since the file is not stored in chronological order.",
         "Load index.html; assert the What's new block's first entry matches that title.",
         "Follow the What's new / Progress entrance to progress.html; assert the same entry heads the full ledger there and its provenance link resolves within the snapshot (HTTP 200)."
       ],

@@ -77,6 +77,12 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.22.1'
+      - name: Validate generation 2 source and fixture controls
+        run: |
+          node --check round6-runner/common.mjs
+          node --check round6-runner/runner.mjs
+          node --check round6-runner/remaining-adapters.mjs
+          node --test round6-runner/recent-order.test.mjs round6-runner/pack-generation.test.mjs
       - name: Intake snapshot before any browser starts
         env:
           EXPECTED_PIN: ${{ inputs.expected_pin }}

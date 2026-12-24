@@ -1,0 +1,35 @@
+# Round 6 Pack — Gaps
+
+Every gap found while building this pack, stated plainly. A gap is not a failure of the pack; hiding one would be. Items are ordered by how much they can move a result.
+
+## G-1 — TEST-SIDEBAR-01…10: the original per-item texts are not in the record
+
+ChatGPT's sidebar addendum (adopted in APR-015) added TEST-SIDEBAR-01…10 to the CG-GR-01A battery, but the items' individual texts were never filed on-channel in a recoverable form: BP-MSG-20261220-043 records expressly that the "exact acceptance text and execution artefacts [were] not recovered — this is a gap, not acceptance." The ten items in `test-register.json` are therefore **Muse's operationalizations**, derived from the filed build facts (CW028 §2.1: checkbox drawer, no-JS operation, Escape dismissal, focus management, `<details>` groups, `aria-current`, ≥44px targets, independent scrolling, full destination preservation) and the class-A preconditions (regression check 22). They are labelled DERIVED in the register and must be labelled DERIVED in every report. If ChatGPT files the originals, the register is reconciled item-by-item in a cross-walk and any item that changes is re-run; until then, a sidebar PASS means "passes the derived operationalization," nothing more.
+
+## G-2 — The twelve CG-GR-01B acceptance criteria are approved in summary, not enumerated in the operative record
+
+APR-018 approves "twelve acceptance criteria, including a deliberately-failing positive control that must be detected and a known passing control," but the itemized twelve exist in ChatGPT's original proposal as relayed; no enumerated list stands in the operative record this pack was built from. The runbook therefore specifies the two controls concretely (CTRL-NEG-OVERFLOW, CTRL-NEG-404, CTRL-POS-SMOKE) and binds the rest of the run to APR-018's filed bounds (identity, inventories, hashes, tool versions, machine-readable results, logs, screenshots, traces, console errors, accessibility findings, viewport measurements, artifact SHA-256 manifest). When ChatGPT's workflow skeleton lands with its criteria list, the publisher-side verification reconciles the twelve against this pack item-by-item; any criterion the pack does not cover becomes a pack amendment, not a quiet pass.
+
+## G-3 — The publisher manifest does not cover the pages being rendered
+
+`ai/manifest.json` — whose digest is the snapshot pin — covers the `ai/` library subtree only. The HTML shell (the 29 rendered pages) has no publisher-issued per-file manifest. The pack bridges this with the intake full-tree inventory (`tree_inventory_sha256`, runbook §2 step 3): the rendered bytes are bound by a hash the *run itself* computes. That is weaker than a publisher-issued manifest for the shell — a snapshot assembled from the wrong shell files but the right `ai/` tree would pass the pin and only be caught by the inventory differing from a reference inventory. Closing this properly is a publisher-side build change (extend the library manifest or issue a whole-tree manifest at publication), which is outside this pack's prep-lane bounds and is recorded here as an owed publisher item, not silently worked around.
+
+## G-4 — Classes D, E and F are not executable by this pack or by the CG-GR-01B workflow
+
+By nature, not by omission (CW034 §6 says the same of the Actions route): **class D** (physical device — TEST-S9-DEVICE, and the human half of TEST-D58) needs a device in a hand; **class E** (TEST-E-AT) needs a human driving a real screen reader; **class F** (TEST-D57-F) needs platform accounts and platform preview renderers, and APR-018 forbids production credentials in the workflow. All four items are carried in the register as NOT EXECUTABLE with reasons. Their current state stands as filed: TEST-D56 class D PASS for homepage scope on the Entry 13 generation (V-18) and FAIL on Entry 12 (V-17); everything else in D/E/F is OPEN. Round 6 cannot close on this pack alone, and the pack does not pretend otherwise.
+
+## G-5 — TEST-D58's scripted half measures reachability, not readership
+
+The five tasks as filed are reader tasks. The register's TEST-D58-T1…T5 verify that a scripted agent, following visible links only, reaches the right material within the filed two-tap discipline and finds the filed content rendered. They do not measure whether a person finds the material intelligible, or how long a person takes. The human half is registered separately (TEST-D58-D, class D, NOT EXECUTABLE). Reports must keep the two halves distinct: "scripted task path verified" is the strongest claim T1…T5 support.
+
+## G-6 — The pack is harness-shaped, not yet harness-fitted
+
+CW034 §6 sequenced this pack as the first Muse-side deliverable *once ChatGPT's workflow skeleton exists*, so the specs target its actual harness. The skeleton does not yet exist in the record available to this lane (ChatGPT's CW032 disposition §8 coordinates its construction). The pack is therefore written as data + runbook (a register any Playwright harness can implement) rather than as drop-in spec files bound to a guessed harness API. When the skeleton lands, a thin adapter (spec files generated from `test-register.json`) is the remaining work; if the skeleton's conventions conflict with the runbook's pins or results schema, the conflict is reconciled by filing, not by either side silently adapting.
+
+## G-7 — Local serving does not reproduce production URL behaviour
+
+The snapshot is served at literal `.html` paths (the GitHub Pages form). The canonical host serves clean URLs (Cloudflare form). Anything whose behaviour depends on the URL form — canonical-link targets, redirect behaviour, 404 handling differences between hosts — is only partially exercised in class B. TEST-D57-B checks the metadata *values*, not host rewriting. Host-form behaviour belongs to class C (live host), which this pack does not execute; a separate live-host run of the same specs is possible but is a different run with different evidence, never merged with snapshot results (README, snapshot model §4).
+
+## G-8 — Operational thresholds the register had to set
+
+Some pass criteria rest on numbers the filed record gives (CG-D62's 1.07rem/1.8 and ~38rem measure; CG-D64's ≥12.5px diagram text at 320px; CW028's ≥44px targets; the two-tap discipline) — those are used as filed. Three criteria are Muse-set operationalizations where the record states a behaviour but no number: TEST-SIDEBAR-05's "Menu within the first 6 Tab stops" (the build guarantees skip-link-first; the stop count is this pack's bound), TEST-S9-READ's ±tolerances (line-height ratio ≥1.7 against the filed 1.8; measure ≤40rem against the filed ~38rem), and TEST-S9-RM's "no intermediate frames" sampling test for reduced motion. Each is marked in its register entry's steps/criteria as the operational form; if ChatGPT's battery carries different numbers, reconciliation is by cross-walk, and a FAIL under a Muse-set threshold is reported as failing *that threshold*, not as a filed-requirement failure.

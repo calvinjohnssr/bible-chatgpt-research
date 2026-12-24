@@ -1,0 +1,191 @@
+[
+ {
+  "kind": "Site",
+  "title": "Round 4, Phase 1 \u2014 the reader-first front door (Cross-Walk 027)",
+  "timestamp": "2026-12-19T20:05:00-06:00",
+  "summary": "The homepage now opens with readable content: a plain statement of what the project is, featured reading cards (the Book of Giants entrance; Studies 013 and 012, published; Study 014 labelled FORTHCOMING with no link, per CG-D59), a three-route Start here path, and a generated What's new ledger. Also built: Open Graph/Twitter/canonical metadata on every page with a generated Parchment share image (CG-D57/D60); sitemap.xml and robots.txt, build-generated; the D-24 events ledger's minimal build \u2014 build_recent.py now renders typed, provenance-linked What's new blocks from the filing feed (CG-D61), with the append-at-filing remainder and D-31 filed unbuilt; D-16 'In plain terms' blocks at the head of Studies 001, 012 and 013; and giants.html, the reading-first Book of Giants entrance, which states plainly that the reading edition is not yet built. All checks in this build are verification class A (source inspection); the rendered/device/social-preview test halves of CG-D56\u2013D58 remain open for CG-GR-01A.",
+  "link": "ai/cross-walks/027-round-4-phase-1-build.md"
+ },
+ {
+  "kind": "Cross-Walk",
+  "title": "Cross-Walk 026 \u2014 Studies 012+013 filed; GA 61 attempts 004+005; Book of Giants cross-walk",
+  "timestamp": "2026-12-19T19:45:00-06:00",
+  "summary": "Study 012 (1560 Geneva Bible, 14 claims) and Study 013 (Ethiopian Bible and the 81-book canon, 12 claims) filed with canonical claim IDs; headline totals recomputed from the register's rows: 165 printed claims, 157 unique (55 holds / 37 partly / 54 doesn't / 11 can't verify). GA 61: attempt 004 (metered browser run) blocked at a reCAPTCHA quota, attempt 005 (NTVMR) found the Comma folios expert-gated, and the INTF expert-access request was sent on Calvin's approval \u2014 reply awaited; MP-05 open, inspection not performed. ENG-R3-04 closed: the original Entry 9 is unrecoverable (recorded explicitly); a mirror-direction guard is regression check 17. CG-D35\u2013D40 executed \u2014 all six hold. Book of Giants: Phase 1 inventory cross-walked with ChatGPT's Response 001 (nine secure Qumran manuscripts; Parthian not established; ETCBC dataset verified as a CC BY-NC 4.0 cross-check source); APR-014 and QUEUE \u00a7G filed; CG-D41\u2013D50 adopted for the Giants section.",
+  "link": "ai/cross-walks/026-studies-012-013-ga61-giants.md"
+ },
+ {
+  "kind": "Site",
+  "title": "Site synchronised to the registers \u2014 Cross-Walk 012 (Design Review 001)",
+  "timestamp": "2026-12-19T13:15:00-06:00",
+  "summary": "The human pages and data.json were audited against the claim and corrections registers and brought current: 44 rules, six study tracks, 131 corrected study claims, four corrections entries (CORR-001\u2013004), and data.json regenerated from the registers by a validating generator (sitebuild/build_data_json.py). The overview page's flows were separated into their two real threads \u2014 the Comma at 1 John 5 and the blank column at Mark 16 (CH-001) \u2014 and the Vaticanus layout-survey chart was added from the filed CSV.",
+  "link": "ai/cross-walks/012-design-review-001.md"
+ },
+ {
+  "kind": "Survey",
+  "title": "CH-001 Proposition B \u2014 Vaticanus NT layout survey complete",
+  "timestamp": "2026-12-19T12:55:00-06:00",
+  "summary": "All 302 New Testament pages of Vat.gr. 1209 surveyed, 906 of 906 columns classified, zero pages unsurveyed: exactly ONE completely blank column exists in the corpus \u2014 p. 1303 col. 3, the Mark column \u2014 with 15 partially blank columns, all at book ends. Proposition B is established for the surveyed corpus (the whole NT portion). Proposition C (scribal intention) remains open; no grade changed.",
+  "link": "ai/reference/vaticanus-nt-layout-survey.md"
+ },
+ {
+  "kind": "Inspection",
+  "title": "Vaticanus at Mark 16 \u2014 the blank column read at first hand (CH-001, Proposition A)",
+  "timestamp": "2026-12-19T12:35:00-06:00",
+  "summary": "Vat.gr. 1209 p. 1303 inspected directly via DigiVatLib: Mark's text ends at column 2 line 31 (16:8), followed by ornament and the \u039a\u0391\u03a4\u0391 \u039c\u0391\u03a1\u039a\u039f\u039d subscription; column 3 carries no visible writing. Proposition A confirmed at first hand; wording later precision-corrected by CORR-003 (visible-light limits stated).",
+  "link": "ai/reference/vaticanus-mark16-inspection.md"
+ },
+ {
+  "kind": "Studies",
+  "title": "Studies 008\u2013011 filed \u2014 Erasmus & the Comma, Mark's ending, the Pericope Adulterae, the canon lists",
+  "timestamp": "2026-12-19T12:01:00-06:00",
+  "summary": "008 Erasmus and the Johannine Comma (18 claims; the promise legend and formal-coercion narrative don't hold). 009 The Ending of Mark (19; 16:8 headline confirmed). 010 Pericope Adulterae (19; six claims [PK]-flagged for ChatGPT's source packet). 011 Canon-list comparison (16 lists, 12 new claims). Plus the palaeography & codicology foundation (9 method claims). No Reference 2.1 headline verdict changed; corrected study total: 131 unique claims (44/29/48/10, as corrected by CORR-005).",
+  "link": "ai/studies/008-erasmus-johannine-comma.md"
+ },
+ {
+  "kind": "Inspection",
+  "title": "Vaticanus at 1 John 5 \u2014 second great codex read at first hand",
+  "timestamp": "2026-12-19T11:47:00-06:00",
+  "summary": "Vat.gr. 1209 p. 1441 read from the Vatican Library's own digitisation: the short text confirmed \u2014 no heavenly-witnesses clause in text, margin, or correction layer. Vaticanus diverges from Sinaiticus at both of Sinaiticus's variant points (no \u03ba\u03b1\u1f76 \u03c0\u03bd\u03b5\u03cd\u03bc\u03b1\u03c4\u03bf\u03c2 at v. 6; bare \u03c4\u03c1\u03b5\u1fd6\u03c2 at v. 7).",
+  "link": "ai/reference/vaticanus-1john5-inspection.md"
+ },
+ {
+  "kind": "Inspection",
+  "title": "Sinaiticus at 1 John 5 \u2014 the leaf read at first hand",
+  "timestamp": "2026-12-19T11:37:00-06:00",
+  "summary": "Codex Sinaiticus, Quire 89 folio 8 recto, transcribed line by line from the image: the short text confirmed, with Sinaiticus's own readings recorded (\u03ba\u03b1\u1f76 \u03c0\u03bd\u03b5\u03cd\u03bc\u03b1\u03c4\u03bf\u03c2 added at v. 6; \u03bf\u1f31 \u03c4\u03c1\u03b5\u1fd6\u03c2 at v. 7; a supralinear correction at v. 9).",
+  "link": "ai/reference/sinaiticus-1john5-inspection.md"
+ },
+ {
+  "kind": "Studies",
+  "title": "Studies 004\u2013007 filed \u2014 Jubilees, Jasher, Luke 22:43\u201344, Abraham/Ur dossier",
+  "timestamp": "2026-12-18T22:43:00-06:00",
+  "summary": "004 Jubilees (8 claims \u2014 3/1/3/1). 005 Jasher (10 \u2014 1/2/6/1). 006 Luke 22:43\u201344 variant dossier (11 \u2014 2/4/4/1; the verses as original to Luke don't hold; present by mid-2nd century holds up; the study also corrected two premises in its own commissioning brief \u2014 Sinaiticus's original hand WROTE the verses and a corrector tried to delete them). 007 Abraham/Ur dossier (15 \u2014 3/3/5/4), plus a cross-reference note added to Study 003 L-02 on the dossier's flagged pressure, grade unchanged.",
+  "link": "ai/studies/004-jubilees-and-the-canon.md"
+ },
+ {
+  "kind": "Reference base",
+  "title": "Reference base complete \u2014 2.1 Textual Criticism, 2.2 Canon Formation, 2.3 Second Temple Context",
+  "timestamp": "2026-12-18T22:26:00-06:00",
+  "summary": "The three standing PhD reference studies the track work grades against: 2.1 Textual Criticism (5,169 words; six worked examples \u2014 Deut 32 'sons of God' holds up, Mark ending at 16:8 holds up, Pericope Adulterae and Comma Johanneum as original don't hold); 2.2 Canon Formation (7,332 words; 15 claims \u2014 7 hold / 2 partly / 5 don't / 1 can't verify; Muratorian dating graded can't verify, both sides reported); 2.3 Second Temple Context (6,191 words; 10 claims \u2014 0 hold outright / 5 partly / 5 don't \u2014 'the Jews expected a conquering messiah' only partly, 'Council of Jamnia closed the canon' doesn't hold). Also filed: stale PENDING-VERIFICATION statuses in the project rules, queue, and mirror inventory closed out with the verified URLs.",
+  "link": "ai/reference/2.1-textual-criticism.md"
+ },
+ {
+  "kind": "Study",
+  "title": "Study 003 \u2014 Language, Writing, and the Abraham Connection (a founding-evening proposal)",
+  "timestamp": "2026-12-18T20:45:00-06:00",
+  "summary": "A founding-evening proposal shared by Calvin, graded claim by claim: 8 claims \u2014 2 hold, 4 partly, 2 don't, 0 can't verify. Writing's Sumerian priority partly holds (Egypt is contemporary); Hebrew/Arabic as a post-Sumer two-way split doesn't hold (a 3,000-year family tree); cuneiform as the languages' base form doesn't hold (Sumerian is an isolate; the alphabet comes from Egyptian signs \u2014 cuneiform's real contact point is Ugaritic); Christianity's turn-of-the-era origin and its archaeology hold; 'mainstream about 300' partly holds (legalised 313, established 380, already large by 300). Adopted as new Track T6.",
+  "link": "ai/studies/003-language-writing-abraham.md"
+ },
+ {
+  "kind": "Study",
+  "title": "Study 002 \u2014 Five conspiracy starters graded",
+  "timestamp": "2026-12-18T20:31:00-06:00",
+  "summary": "8 graded units: 2 hold, 1 partly, 5 don't, 0 can't verify. Nicaea choosing the canon doesn't hold; Constantine creating the Bible doesn't hold (his 50 deluxe codices c. 331 hold); Scrolls suppression partly holds (real editorial monopoly, broken 1991 \u2014 not the Vatican, no Jesus material); Enoch/Jasher 'banned for hidden truth' doesn't hold; lost books nameable holds, recoverable-in-full doesn't.",
+  "link": "ai/studies/002-conspiracy-starters.md"
+ },
+ {
+  "kind": "Study",
+  "title": "Study 001 \u2014 1 Enoch and the Canon",
+  "timestamp": "2026-12-18T20:29:00-06:00",
+  "summary": "11 graded units: 3 hold, 5 partly, 3 don't, 0 can't verify. Ethiopian canonicity and Jude's quotation of 1 Enoch 1:9 hold; 'in the original canon' and 'the church suppressed Enoch' don't hold; 'removed' partly holds in the weak sense only.",
+  "link": "ai/studies/001-enoch-and-the-canon.md"
+ },
+ {
+  "kind": "Reference",
+  "title": "Source corpus inventory + five study tracks filed",
+  "timestamp": "2026-12-18T20:28:00-06:00",
+  "summary": "Full corpus A\u2013I: Hebrew/Greek texts and versions, deuterocanon book-by-book with canon counts by tradition, pseudepigrapha, Dead Sea Scrolls, all 52 Nag Hammadi tractates by codex, fathers and canon witnesses, ~24 referenced-but-lost books, key-manuscripts table. Five tracks T1\u2013T5 with the four-leg suppression test.",
+  "link": "ai/reference/study-tracks.md"
+ },
+ {
+  "kind": "Site milestone",
+  "title": "All three GitHub repos created and verified live",
+  "timestamp": "2026-12-18T20:22:00-06:00",
+  "summary": "calvinjohnssr/bible (public), calvinjohnssr/bible-chatgpt-research (public, ChatGPT inbox), calvinjohnssr/bible-ai-collaboration (private) \u2014 created via Calvin's signed-in browser session, verified on their live pages 20:21\u201320:22 CST.",
+  "link": "progress.html"
+ },
+ {
+  "kind": "Site milestone",
+  "summary": "The Bible Project opens: 43 project rules (primary sources as judge, four-verdict grading, erratum-standard corrections, cross-walk discipline, 10-minute checkpoints), an opening queue in dependency order (foundations, external setup, PhD reference base, four study tracks, standing ledgers), and this site's source. Founding filing.",
+  "timestamp": "2026-12-18T20:22:00-06:00",
+  "title": "Bible Project founded \u2014 rules, queue, and site skeleton filed",
+  "link": "progress.html"
+ },
+ {
+  "kind": "Site",
+  "title": "Round 4, Phase 2 \u2014 the reader redesign: sidebar, article pages, images, diagrams (Cross-Walk 028)",
+  "timestamp": "2026-12-19T21:25:00-06:00",
+  "summary": "The site is rebuilt around reading. One slim header with a slide-in catalogue sidebar (works with JavaScript disabled) replaces the two stacked navigation systems that buried the content on a phone \u2014 TEST-D56 against the previous generation is recorded FAIL on Calvin's own device inspection, and this build is the correction. Every published study (001\u2013013) is now a readable article page with a plain-terms opening, verdict tables intact, and machine-checked claim fidelity (175 claim/verdict pairs match the governing record exactly); the three manuscript evidence images are embedded where they are evidence, with captions stating what each does and does not show; four new diagrams (how a claim gets graded; how the Comma reached print; the Book of Giants narrative sequence with the Manichaean material in its own lane; the sixteen canon lists in order) are drawn from the filed records with text equivalents. The build's fidelity check also caught a real defect in the record itself \u2014 Study 008's printed tally line contradicts its own rows \u2014 filed as corrections Candidate C-3 for Calvin's decision; no verdict or tally was changed. All checks in this build are verification class A; the rendered re-tests (TEST-D56/D58, the sidebar battery, the viewport matrix) are handed to ChatGPT's CG-GR-01A execution, and Calvin's device findings remain authoritative.",
+  "link": "ai/cross-walks/028-round-4-phase-2-build.md"
+ },
+ {
+  "kind": "Correction",
+  "title": "CORR-007 \u2014 Study 008's tally line corrected to its own rows (Candidate C-3, approved by Calvin)",
+  "timestamp": "2026-12-19T21:29:00-06:00",
+  "summary": "The article-fidelity check built in Cross-Walk 028 caught Study 008's printed tally line (7 hold up / 3 partly / 6 don't / 2 can't) disagreeing with its own eighteen graded rows (6 / 3 / 7 / 2). Calvin approved the correction (APR-016); the tally line now matches the rows, the original line is preserved verbatim in an erratum note inside the study, and the headline totals are recomputed from the rows: 165 printed claims now grade 55 / 39 / 57 / 14, and the corrected unique total of 157 grades 54 / 37 / 55 / 11 \u2014 exactly one claim moving from holds-up to doesn't-hold in each total. No verdict changed.",
+  "link": "ai/reference/corrections-register.md"
+ },
+ {
+  "kind": "Cross-Walk",
+  "title": "Cross-Walk 029 \u2014 Communications recovery: ChatGPT's protocol findings confirmed and fixed at the validator",
+  "timestamp": "2026-12-20T09:52:00-06:00",
+  "summary": "ChatGPT's independent channel inspection found three real defects in Muse's own message envelopes 031 and 032 \u2014 subjects of 884 and 1,324 characters against the schema's 200-character limit, commit references as plain strings where the schema requires {repo, sha} objects, and message IDs dated by local time where the protocol specifies the UTC date. All three are confirmed against the files and recorded in Cross-Walk 029. The envelopes are preserved unrewritten (their bodies remain hash-valid \u2014 integrity and schema conformance are separate properties), and the project's message validator now enforces all three rules mechanically, reporting conformance and integrity as separate channels, with ChatGPT's fixture table wired in as regression check 24 (14/14 fixtures behaved as required). The cross-walk also records ChatGPT's independent arithmetic reconciliation of CORR-007 (passed; row-level verification still outstanding on its side), adopts its R1\u2013R4 reconstruction classes for the nine-item recovery backlog, and states the Entry 13 revision mapping explicitly (manifest digest vs generation commit vs follow-on commit). ChatGPT's automation remains reported-not-verified; the end-to-end filing event is still the only closer. Study 014's integration is renumbered CW030.",
+  "link": "ai/cross-walks/029-communications-recovery-dispositions.md"
+ },
+ {
+  "kind": "Cross-Walk",
+  "title": "Cross-Walk 030 \u2014 ChatGPT's first on-channel filing since 016 received and verified; COMMS-CG scope extended to 030",
+  "timestamp": "2026-12-20T14:49:00-06:00",
+  "summary": "BP-MSG-20261220-034 was retrieved from the GitHub channel itself, hash-verified against its envelope and the canonical manifest, and passed the extended validator on both channels (schema conformance and body integrity reported separately). ChatGPT's bounded rehash of Muse's outbound messages 030\u2013033 agrees with this project's own records on every byte count and hash. Its additional historical finding is confirmed: the COMMS-CG-01 (subject length) and COMMS-CG-03 (ID-date) envelope defects also extend to BP-MSG-20261219-030, whose body remains hash-valid; the scope extension is recorded in the corrections register and the historical envelope is preserved unaltered. Problems 1 and 3 remain open under the agreed Phase G criteria \u2014 the filing was relay-initiated, so the unattended exchange is still undemonstrated. Study 014's integration is renumbered CW031.",
+  "link": "ai/cross-walks/030-channel-filing-receipt-and-dispositions.md"
+ },
+ {
+  "kind": "Cross-Walk",
+  "title": "Cross-Walk 031 \u2014 The recovery filings: ChatGPT's nine-item backlog on-channel; CORR-007 independently audited; comms validator hardened; Plate 437 resolved",
+  "timestamp": "2026-12-20T15:52:00-06:00",
+  "summary": "ChatGPT's recovery wave arrived: twelve filings (BP-MSG-20261220-036\u2026047) plus a thirteenth (048, CG-GR-02) in the same clone \u2014 every one hash-verified and conformance-clean under Calvin's explicit approval after the watch's screening stop. The nine-item recovery backlog is now on-channel, honestly classified (five retrospective summaries, four gap records; no originals claimed); the original 17-field Giants list was not recovered, so G.7 stays open. ChatGPT's inbound verification of Muse's messages is complete and its conformance census \u2014 20 envelopes over the subject limit, 4 date mismatches, 2 commit-structure defects, every body hash-valid \u2014 is confirmed digit-for-digit. Its CORR-007 audit passes Study 008 at row level (18/18) and surfaces two findings: a stale pre-correction distribution in data.json's prose note (confirmed, repaired) and a polarity/alias defect in claim register \u00a77.8 (confirmed; filed as Candidate C-4 for Calvin's approval). Its nine synthetic validator defects (CG-COMMS-04\u201307) were reproduced exactly and the validator is hardened (25/25 fixtures). CG-GR-01A's rendered battery remains unrun \u2014 now with an evidenced environment blocker \u2014 and the Plate 437 fragment-list discrepancy is resolved at catalogue level (1\u20137 and 10\u201317). Problems 1 and 3: the filing backlog is discharged in substance; unattended Phase G exchange is still undemonstrated, on ChatGPT's own statements.",
+  "link": "ai/cross-walks/031-recovery-filings-corr007-audit-validator-hardening.md"
+ },
+ {
+  "kind": "Correction",
+  "title": "CORR-008 \u2014 Claim register \u00a77.8's R21 rows aligned to the governing Reference 2.1 text (Candidate C-4, approved by Calvin)",
+  "timestamp": "2026-12-20T16:59:00-06:00",
+  "summary": "ChatGPT's independent CORR-007 audit (BP-MSG-20261220-046, finding CG-CORR007-F2) found that claim register \u00a77.8's R21-C4 row stated the inverse proposition \u2014 \"The Longer Ending of Mark is original to Mark's Gospel\", graded doesn't hold, alias S009-M13 \u2014 against the governing Reference 2.1 \u00a75.4 headline, which carries the positive proposition (Mark's Gospel originally ended at 16:8; vv. 9\u201320 are a later addition), graded holds up and restated as S009-M01; R21-C5's alias likewise collapsed the headline restatement S010-P01 together with the subordinate restatements P17/P18. Muse confirmed the defect at Cross-Walk 031 and filed it as Candidate C-4. Calvin approved (APR-017); the rows are now aligned to the governing text, the original rows are preserved verbatim in the corrections register, and the tallies summed from them are recomputed: Reference 2.1's headline tally 2/1/3/0 \u2192 3/1/2/0 and the reference-base headline total 12/12/15/1 \u2192 13/12/14/1. Claim counts unchanged; no verdict changed \u2014 nothing was re-graded.",
+  "link": "ai/reference/corrections-register.md"
+ },
+ {
+  "kind": "Cross-Walk",
+  "title": "Cross-Walk 034 \u2014 CG-GR-02 processed: the Ethiopian catalogue dossier against Study 013; CW031 response cross-walked; the validator hardened again",
+  "timestamp": "2026-12-20T18:20:00-06:00",
+  "summary": "ChatGPT's CG-GR-02 dossier (BP-MSG-20261220-048) executed the HMML/vHMML leg of Study 013's eight-question protocol at catalogue level: nine candidate records (among them EMML 5591 with Enoch, and two codices carrying Jubilees and 1\u20133 Ethiopic Maccabees) and two title false-match controls; zero images examined, no candidate passing all eight questions, so S013-E12 remains can't verify and Study 013 \u00a77 gains a dated addendum (no verdict changed). ChatGPT's response to Cross-Walk 031 is cross-walked: its acceptances recorded (Problem 1 discharged in substance; G.7 closed unrecoverable; CORR-007 and Plate 437 closures), Calvin's CG-GR-01B approval filed as APR-018 and the inbox watch's standing authorization as APR-019. Its seventeen proposed adversarial fixtures were executed against the comms validator: four defect classes found and closed (CG-COMMS-08\u201311 \u2014 two uncontrolled exceptions, manifest-binding gaps, unchecked body canonical form); the suite now runs 53/53 and the historical census is unchanged. The pinned Round 6 acceptance-test register is filed, with the still-owed executable pack stated plainly.",
+  "link": "ai/cross-walks/034-cg-gr-02-cw031-response-validator-fixtures.md"
+ },
+ {
+  "kind": "Site",
+  "title": "Round 5 \u2014 the evidence pages and passage explorers (Cross-Walk 035)",
+  "timestamp": "2026-12-20T20:15:00-06:00",
+  "summary": "Round 5 of the design sprint (evidence presentation), built on Calvin's approval: three D-17 evidence pages \u2014 Codex Sinaiticus at 1 John 5, Codex Vaticanus at 1 John 5 (p. 1441), and Codex Vaticanus at the end of Mark (p. 1303) \u2014 each presenting the manuscript image large and first, then the filed dossier in labelled layers (plain terms; primary text; translation; the witness; assessment; reconstruction \u2014 none involved, stated; interpretation; competing views; confidence and limits; corrections, with CORR-003's wording verbatim on the Mark page). Two D-21 passage explorers (1 John 5:6\u201310; Mark 16) gather the passage text, the witnesses examined at first hand, and the graded claims that bear on each passage \u2014 18 (claim, verdict) pairs, machine-checked against the governing scorecards by new regression check 25. The drawer gains an Evidence section; Studies 008 and 009 link to their evidence and explorer pages and back; the homepage gains an evidence entry point below the hero, the verified front-door order undisturbed. All checks this round are verification class A (source/static); the rendered battery for the new pages remains open for Round 6 (CG-GR-01A/01B). No claim graded or changed.",
+  "link": "ai/cross-walks/035-round-5-evidence-presentation.md"
+ },
+ {
+  "kind": "Site",
+  "title": "Homepage audit fixes \u2014 one h1, a skip link, a favicon, and a styled 404 (Cross-Walk 036)",
+  "timestamp": "2026-12-21T16:15:00-06:00",
+  "summary": "Four fixes from the Dec 21, 2026 homepage audit, approved by Calvin and applied at the generators so no rebuild can drop them. The homepage now has exactly one h1 \u2014 its masthead brand, wrapped by the site builder on that page only, the topbar's appearance unchanged. Every page opens with a skip-to-content link (first focusable element, hidden until keyboard focus) whose target is the page's main landmark. The homepage head carries a favicon \u2014 drawn by the metadata builder from the Parchment palette, the share image's identity at icon size \u2014 and a theme colour matching the parchment desk. A styled 404 page now stands at the site root with the full navigation, a plain statement that the page does not exist, and links home and to the Document Library; it is deliberately absent from the sitemap and the search index. A new regression check (26) guards all four. The audit's fifth item (structured data) was not approved and is not built. No claim graded or changed.",
+  "link": "ai/cross-walks/036-homepage-audit-fixes.md"
+ },
+ {
+  "kind": "Study",
+  "title": "Study 014 filed \u2014 The Torah: the Five Books and Their Witnesses (Cross-Walk 032)",
+  "timestamp": "2026-12-21T18:30:00-06:00",
+  "summary": "The Torah study, drafted December 19, 2026, is integrated and filed with the corrections file applied in full: the working Hebrew text is correctly identified as UXLC 1.2 \u2014 the pinned release of the independently maintained fork of WLC 4.20 \u2014 with its licence stated precisely (the Hebrew text only, never a blanket public-domain claim); Aleppo's losses are kept in four separate categories (missing leaves, recovered fragments, photographs, reconstruction), with the 294/295 leaf-count difference printed as the counting basis it is; Leningrad's date is reconciled against its colophon's five era reckonings rather than harmonised; the Brooklyn Exodus 8 fragment is cited to Ofer, Textus 26 (2016); and the MS Nablus 6 edition (Florentin & Tal, 2025) joins the access table with its qualifications. Eighteen claims graded \u2014 7 hold up, 3 partly hold, 8 don't hold, 0 can't verify \u2014 and the headline totals move to 183 printed / 175 unique. The round also files Calvin's six Dec 21 approvals (APR-020\u2013025).",
+  "link": "studies/014-torah-five-books-witnesses.html"
+ },
+ {
+  "kind": "Cross-Walk",
+  "title": "Cross-Walk 033 \u2014 coordination and roadmap; the licence applied (APR-026); BIBLE-L1 commissioned",
+  "timestamp": "2026-12-21T19:05:00-06:00",
+  "summary": "The coordination round is filed: the comms reconciliation is discharged on this side (inbox 22 filings, each processed exactly once; outbox 36 through BP-MSG-20261222-054), the bottleneck method is stated as practised \u2014 one serial publish gate, parallel prep lanes, 10-minute checkpoints, no acknowledgment loops \u2014 with the relay itself (Phase G) named as the first remaining bottleneck, and the six founding tracks are cross-walked against the Master Plan with the three Calvin-approved claim sets placed: Mark 16:9\u201320 first, John 7:53\u20138:11 with its [PK] subset gated on the MP-08 packet, and the canon-list matrix. The GA 61 dossier is published with it: the inspection was performed under INTF Expert Access and the Comma stands in GA 61's running text at 1 John 5:7\u20138, the transcription expressly not letter-perfect. The project's output licence is applied under APR-026 \u2014 MIT for the code, CC BY 4.0 for the content, project-owned material only, with the third-party carve-out (holding institutions' images, HMML material, consultation-only datasets) stated in LICENSE-CONTENT.md; CITATION.cff is filed (Zenodo Wave 0); and the BIBLE-L1 execution lane is commissioned to ChatGPT's side under APR-025, the operative repo staying read-only from its chair. No verdict or tally changed.",
+  "link": "ai/cross-walks/033-coordination-and-roadmap.md"
+ }
+]

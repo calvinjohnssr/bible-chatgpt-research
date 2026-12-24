@@ -2,6 +2,8 @@
 // These operationalizations are not verified results and require review.
 import fs from 'node:fs';
 import path from 'node:path';
+import {H,packIdentity} from './common.mjs';
+import {recentOrderEvidence} from './recent-order.mjs';
 export function remainingAdapters({pageRun,go,screenshot,save,check,pages,originOf,deadline,root}){
  const slug=s=>s.replace(/[^A-Za-z0-9_.-]/g,'_');
  const torah='studies/014-torah-five-books-witnesses.html';
@@ -91,17 +93,21 @@ export function remainingAdapters({pageRun,go,screenshot,save,check,pages,origin
   return [routeCheck(item,r),out(item.pass_criteria[1],named&&m.claims?.length>0&&m.changed,m)];
  }),
  'TEST-D58-T5':async(item)=>{
-  // The sealed register names ai/recent.json, but the pin has root recent.json.
-  // Do not silently switch inputs or pretend a rendered test executed.
-  const required=path.join(root,'ai/recent.json'),alternative=path.join(root,'recent.json');
-  if(!fs.existsSync(required)){save('measurements/'+item.id+'.json',{required:'ai/recent.json',required_present:false,root_recent_present:fs.existsSync(alternative),status:'REGISTER_PATH_MISMATCH',disposition:'NOT_EXECUTED; requires additive register clarification'});throw Error('required register input ai/recent.json absent; root recent.json is not substituted')}
-  const data=JSON.parse(fs.readFileSync(required,'utf8'));if(!Array.isArray(data)||!data.length)throw Error('unexpected recent register shape');
-  const newest=[...data].sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))[0];
-  return journal(item,async(p)=>{
-   const home=await p.locator('main .wn-entry h3 a').first().innerText().catch(()=>null);
+  if(packIdentity.generation!==2)throw Error('T5 requires pack generation 2');
+  const bytes=fs.readFileSync(path.join(root,'recent.json'));
+  let selection;
+  try{selection=recentOrderEvidence(JSON.parse(bytes))}
+  catch(error){save('measurements/'+item.id+'__selection.json',{pack_generation:2,source_path:'recent.json',source_sha256:H(bytes),status:'REJECTED',reason:String(error)});throw error}
+  const newest=selection.winner.entry;
+  save('measurements/'+item.id+'__selection.json',{pack_generation:2,source_sha256:H(bytes),...selection});
+  return journal(item,async(p,width)=>{
+   const first=p.locator('main .wn-entry h3 a').first();
+   const home=await first.innerText().catch(()=>null),homeHref=await first.getAttribute('href').catch(()=>null);
+   const homeShot=await screenshot(p,item.id,width,'home-whats-new');
    const route=await reach(p,'progress.html');let progress=null,provenance=null,status=null;
    if(route.reached){const a=p.locator('main .wn-entry h3 a').first();progress=await a.innerText().catch(()=>null);provenance=await a.getAttribute('href').catch(()=>null);if(provenance){const u=new URL(provenance,p.url());if(u.origin===originOf()){const r=await p.request.get(u.href,{maxRedirects:0});status=r.status();await r.dispose()}}}
-   return [out(item.pass_criteria[0],home===newest.title,{home,newest}),out(item.pass_criteria[1],route.reached&&progress===newest.title&&status===200,{route,progress,provenance,status,newest})];
+   const sameLink=href=>{try{return new URL(href,originOf()+'/index.html').href===new URL(newest.link,originOf()+'/index.html').href}catch{return false}};
+   return [out(item.pass_criteria[0],home===newest.title&&sameLink(homeHref),{home,home_href:homeHref,newest,home_screenshot:homeShot,pack_generation:2}),out(item.pass_criteria[1],route.reached&&progress===newest.title&&sameLink(provenance)&&status===200,{route,progress,provenance,status,newest,pack_generation:2})];
   });
  },
  'TEST-S9-READ':item=>collect(item,item.target_pages,async(p,w,rel)=>{
