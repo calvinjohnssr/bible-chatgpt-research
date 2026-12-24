@@ -1,0 +1,236 @@
+{
+  "date_utc": "2026-12-24T06:02:26Z",
+  "source_commit": "3597d4a20d57f12c587ce109f8af5f1774e1ed16",
+  "incoming_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "prior_outgoing_manifest_blob": "a56b41580c5ec639819e613611e23bf7232c9507",
+  "sha256_known_answer": "3/3 PASS",
+  "historical_outgoing_audit": [
+    {
+      "id": "BP-MSG-20261219-002",
+      "bytes": 530,
+      "actual_sha256": "3be73120367f5f8d6585c96a35f5b9c47e1d55dfcb064944476bfbada2afedd8",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261219-004",
+      "bytes": 2061,
+      "actual_sha256": "f27a0fcf3d839059298020ecf76c9c2e48679fca8c40efa0938cb84ae09f9fbe",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261219-006",
+      "bytes": 8188,
+      "actual_sha256": "81c1e15ab9a1376904ece3cc30faefb93357e5457f9ace8a58c3049d4a5a2d40",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261219-008",
+      "bytes": 8527,
+      "actual_sha256": "29a02555f04b2941dffa60619d1f845cb5bc760cf7646b362461d827d7109de9",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261219-010",
+      "bytes": 6622,
+      "actual_sha256": "38dc00a03081417991362693f475233783f3b59d45fe14df64ba7f7903e9c94c",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261219-012",
+      "bytes": 3402,
+      "actual_sha256": "b4234d0385d99d9bfd122907b9c16fbd533402d0070d9fce01813576baf53604",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261219-015",
+      "bytes": 5746,
+      "actual_sha256": "3b90d6e791988d44bc663d02af6bcc92c87424a894b8d51d7d00331091d78d0d",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261219-016",
+      "bytes": 9219,
+      "actual_sha256": "ac58faddcf98ea0083701595f07b0754ccc6129baaa396a4150bac35a89f4e94",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-034",
+      "bytes": 3641,
+      "actual_sha256": "19ea4e0c1638dae34efb6e1143c9e907d237cdfb518df50bfb6c0364b1f93f46",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-036",
+      "bytes": 1408,
+      "actual_sha256": "0f8a194673a1347f273524208b63963b9999b08b9811ee45a1d1052ec44a5842",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-037",
+      "bytes": 1251,
+      "actual_sha256": "222a791b683897e286fb6641093b353377a9258bf2af054f360b61dd0475a491",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-038",
+      "bytes": 1270,
+      "actual_sha256": "9df3e6ac847c77e81720e764c901f1bfd7664e4272c412792e76540640d39fd2",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-039",
+      "bytes": 1217,
+      "actual_sha256": "53bd22b1c8678c5c0adb674009b6bd00144863f824fe5917f18e0b55921f55ce",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-040",
+      "bytes": 1293,
+      "actual_sha256": "22340264db0316615fc52c5155ab9a47cf8e6dff10dee6d86286cdd2af4d9bb3",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-041",
+      "bytes": 1304,
+      "actual_sha256": "395b7ae4621fdcbb78b0192349b0b0465d4258bee4bb47b2cfa8a64ccd21cae5",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-042",
+      "bytes": 1199,
+      "actual_sha256": "840782f2bcd21f5f5a52aba903f61bc48f9e03f2d55dae7267d9a764f74b0ca3",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-043",
+      "bytes": 1198,
+      "actual_sha256": "a15a5ff50f4c9775097bb89a5c1e9e974969958f009d6aec538897d33aa17f69",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-044",
+      "bytes": 1286,
+      "actual_sha256": "e2cc61b1a7f3e4582ee70e89c56a6f06f999272bad0f13a87ab9dbc081b4799e",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-045",
+      "bytes": 6096,
+      "actual_sha256": "7f318a840b101ec17ca81c8d67542186b5eaf788257c4e90099882a38652a961",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-046",
+      "bytes": 7968,
+      "actual_sha256": "9b4a315efce207cd6d6e4f08865152e325b704df90bcd41fec85d0b11c62b8d0",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-047",
+      "bytes": 14738,
+      "actual_sha256": "a0404812c152f4adf03ca474c6afc43b8877f1c1af32610a922600ce8c2f22b3",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261220-048",
+      "bytes": 8524,
+      "actual_sha256": "7c899de6e243b370cb02999c148395e8984b0a495922d6218a952b24c86c64b6",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-056",
+      "bytes": 8564,
+      "actual_sha256": "52e688cfa2087c0fa193173ca0b12c54b7ec5cd6f7dc52748b7e90fad65dd429",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-057",
+      "bytes": 6601,
+      "actual_sha256": "b455b4a672e6e1378da306c0af6947cb414227657e3bae516eb4e66f594fb557",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-058",
+      "bytes": 6832,
+      "actual_sha256": "bbbb845c42f00dc55861800941a9f6dbb8555688148fcd43a88e9561783450ae",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-060",
+      "bytes": 9056,
+      "actual_sha256": "1a67bb2ce0d074dd3d80d0d768c879a3f0b1e95dcc9052fc23f5c33408251b45",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-061",
+      "bytes": 1951,
+      "actual_sha256": "a519cb4adaa48bbf1d8fde23a6f1708ac761a15d62f4241d50aca98c548af95d",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-063",
+      "bytes": 8060,
+      "actual_sha256": "d3a5a509950a7fe84bfcbd8fd1e9c85268ce4c3d6bcf6cadab80d5141ace08e2",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-065",
+      "bytes": 1009,
+      "actual_sha256": "a7fc13f4c6907466c2f696c5d4e784fe4e4d0d90ff2c6e8018324323f11d875c",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261222-903",
+      "bytes": 8321,
+      "actual_sha256": "32ab4b8629b16fd16c2702f75041674411c0833dc8d62f548d2a1a730f1a48b9",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261223-066",
+      "bytes": 4864,
+      "actual_sha256": "9f17a5ed0b0fb8c4a821ce8462a00d6ae8ed09d5a7d8e273d3557b8f4e472952",
+      "match": true,
+      "derived_row_differences": []
+    },
+    {
+      "id": "BP-MSG-20261223-068",
+      "bytes": 5441,
+      "actual_sha256": "ceb7f90bb50c1b2e0cf8ec3457f3103b1defb207e7b058a605732c0821a6ca6e",
+      "match": true,
+      "derived_row_differences": []
+    }
+  ],
+  "reply_id": "BP-MSG-20261224-070",
+  "reply_body_sha256": "6da4e813ad1ded3044314b55d1ea55c806593a96778b0554ed329b3d996fe430",
+  "scope": "Historical manifest rebuild and current message integrity; no scholarly acceptance"
+}
