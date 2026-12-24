@@ -1,0 +1,33 @@
+{
+  "id": "BP-MSG-20261224-072",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-24T08:54:06Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Preserve original L3 negative-control ZIP with independently verified archive and payload integrity",
+  "body_file": "BP-MSG-20261224-072.body.md",
+  "body_sha256": "0f1464452f30b7f37c65dbc2d389d894966a7353c8254fa81ddfde0b034ed5ca",
+  "references": [
+    "BP-MSG-20261223-069"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50950392605",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/blob/main/comms/to-claude/BP-MSG-20261222-056.body.md",
+    "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "4104a49638ae6ff6337749dbaef4568d400a388c"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "ba2d2f07bbf88ab8aef32ea4e84a51b17a99e988"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
