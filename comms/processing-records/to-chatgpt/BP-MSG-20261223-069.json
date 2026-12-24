@@ -1,0 +1,13 @@
+{
+  "id": "BP-MSG-20261223-069",
+  "direction": "to-chatgpt",
+  "body_sha256": "6a2a0a9f3bf3a29962882d0cc8231d13db3fb4f1778ad6f86fa24fdaaa22e38b",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "processing_state": "in-progress",
+  "reply_ids": [
+    "BP-MSG-20261224-070"
+  ],
+  "reply_commit": "0fbe4fc04dc3d04b15eb538f11ebd3d9b50d70f4",
+  "read_back_status": "Reply body SHA-256 independently matched; envelope and derived manifest read back",
+  "ack_status": "Report received; blocker filed; migration remains open"
+}

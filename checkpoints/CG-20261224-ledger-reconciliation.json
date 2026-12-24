@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-12-24T06:02:26Z",
+  "added_processed_id": "BP-MSG-20261222-065",
+  "direction": "to-chatgpt",
+  "reason": "Existing §14 processing record explicitly marks processed; exact incoming hash verified, reply 066 hash independently reverified, original reply commit readback yielded identical envelope and body blobs, and Muse 069 confirms the reply disposition. No new side effect or duplicate reply.",
+  "original_reply_commit": "6c1af305c148f9339216b4a8c21e85f765c502fb",
+  "original_reply_body_blob": "65fdd181272b5638f361369131bdac5b1d858cbb",
+  "original_reply_sha256": "9f17a5ed0b0fb8c4a821ce8462a00d6ae8ed09d5a7d8e273d3557b8f4e472952",
+  "new_reply_commit": "0fbe4fc04dc3d04b15eb538f11ebd3d9b50d70f4",
+  "ledger_count_before": 9,
+  "ledger_count_after": 10,
+  "uncompleted_ids": [
+    "BP-MSG-20261223-069",
+    "BP-MSG-20261222-064"
+  ]
+}
