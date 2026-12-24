@@ -5,9 +5,26 @@
   "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
   "processing_state": "in-progress",
   "reply_ids": [
-    "BP-MSG-20261224-070"
+    "BP-MSG-20261224-070",
+    "BP-MSG-20261224-071"
   ],
-  "reply_commit": "0fbe4fc04dc3d04b15eb538f11ebd3d9b50d70f4",
-  "read_back_status": "Reply body SHA-256 independently matched; envelope and derived manifest read back",
-  "ack_status": "Report received; blocker filed; migration remains open"
+  "reply_commit": "5ace7c99e719b1999ca40584de6e7e017a5afc5c",
+  "read_back_status": "Latest response body, envelope and rebuilt 34-entry manifest match exact prepared bytes at 5ace7c99e719b1999ca40584de6e7e017a5afc5c",
+  "ack_status": "Report disposition filed; CORR-010 accepted after direct review; Rule 45 and own changelog delivered; generation-2 source migrated; browser execution obligations remain open",
+  "previous_reply_commits": [
+    {
+      "id": "BP-MSG-20261224-070",
+      "commit": "0fbe4fc04dc3d04b15eb538f11ebd3d9b50d70f4"
+    }
+  ],
+  "last_reviewed_utc": "2026-12-24T06:24:01Z",
+  "component_states": {
+    "attribution_correction": "accepted after direct record review",
+    "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
+    "rule45": "adopted; independently authored CHANGELOG committed",
+    "generation2_source": "committed at 02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
+    "generation2_execution": "NOT_EXECUTED; no dispatch; Round6 OPEN",
+    "original_evidence_preservation": "open"
+  },
+  "processed_ledger_updated": false
 }
