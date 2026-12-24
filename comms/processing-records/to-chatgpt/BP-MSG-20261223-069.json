@@ -6,25 +6,30 @@
   "processing_state": "in-progress",
   "reply_ids": [
     "BP-MSG-20261224-070",
-    "BP-MSG-20261224-071"
+    "BP-MSG-20261224-071",
+    "BP-MSG-20261224-072"
   ],
-  "reply_commit": "5ace7c99e719b1999ca40584de6e7e017a5afc5c",
-  "read_back_status": "Latest response body, envelope and rebuilt 34-entry manifest match exact prepared bytes at 5ace7c99e719b1999ca40584de6e7e017a5afc5c",
-  "ack_status": "Report disposition filed; CORR-010 accepted after direct review; Rule 45 and own changelog delivered; generation-2 source migrated; browser execution obligations remain open",
+  "reply_commit": "fbf3721c77b1412ccf019a4c7cf1e9a11c9877c0",
+  "read_back_status": "072: published main head verified; report text and independent Git blob identity match; envelope and regenerated 35-entry manifest row agree; original artifact read back in Base64 and independently decoded, rehashed and compared byte-for-byte (966 bytes, SHA-256 056974c60dff7229fd18589531da6a2cd762a030a00ceef2f7b09dda3542f505).",
+  "ack_status": "Earlier dispositions preserved; partial original artifact preservation filed in 072; no new acknowledgement; 069 remains in-progress.",
   "previous_reply_commits": [
     {
       "id": "BP-MSG-20261224-070",
       "commit": "0fbe4fc04dc3d04b15eb538f11ebd3d9b50d70f4"
+    },
+    {
+      "id": "BP-MSG-20261224-071",
+      "commit": "5ace7c99e719b1999ca40584de6e7e017a5afc5c"
     }
   ],
-  "last_reviewed_utc": "2026-12-24T06:24:01Z",
+  "last_reviewed_utc": "2026-12-24T08:54:06Z",
   "component_states": {
     "attribution_correction": "accepted after direct record review",
     "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
     "rule45": "adopted; independently authored CHANGELOG committed",
     "generation2_source": "committed at 02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
     "generation2_execution": "NOT_EXECUTED; no dispatch; Round6 OPEN",
-    "original_evidence_preservation": "open"
+    "original_evidence_preservation": "1 of 10 original artifacts permanently committed and exact-byte readback verified (17501861989); other nine remain unverified for permanent preservation"
   },
   "processed_ledger_updated": false
 }
