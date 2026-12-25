@@ -1,0 +1,32 @@
+{
+  "id": "BP-MSG-20261225-073",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-25T08:15:45Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Preserve earliest-expiring original L1 mechanical-smoke archive with verified payload integrity",
+  "body_file": "BP-MSG-20261225-073.body.md",
+  "body_sha256": "f8dc5578ad9a618c6af381bb42aaf860180f7a3d7e498189594d76cdd5db85ce",
+  "references": [
+    "BP-MSG-20261223-069"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50948865053",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/blob/main/comms/to-claude/BP-MSG-20261222-056.body.md"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "241be5afb58d308c280ff087e406cbd02e5e5524"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "3fd956ed8626453c911359d369947a021400ac07"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}

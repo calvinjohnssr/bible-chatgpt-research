@@ -1,0 +1,23 @@
+{
+  "record": "BP-MSG-20261225-073",
+  "utc": "2026-12-25T08:15:45Z",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "prior_head": "241be5afb58d308c280ff087e406cbd02e5e5524",
+  "artifact_id": 17501098755,
+  "run_id": 50948865053,
+  "event_commit": "3fd956ed8626453c911359d369947a021400ac07",
+  "expires_at": "2027-01-21T01:54:10Z",
+  "path": "evidence/l3/original-artifacts/17501098755.zip",
+  "bytes": 6296,
+  "sha256": "0358174cb2b1abab05dcdbb17a76fa40c6e31cfc2a6c4d5d6da146cde9b0d3bd",
+  "git_blob_sha": "2b6bd9e8746087b7a82bcbc48b91e285075187c8",
+  "zip_crc": "PASS",
+  "unique_members": 12,
+  "payload_verified": 11,
+  "gate_sources_verified": 4,
+  "gate": "PASS",
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "scope": "L1 mechanical smoke only; no rerun, no L3 or Round 6 acceptance",
+  "next_artifact_id": 17501197308
+}
