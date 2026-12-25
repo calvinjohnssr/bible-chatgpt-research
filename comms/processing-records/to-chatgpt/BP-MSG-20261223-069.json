@@ -7,11 +7,12 @@
   "reply_ids": [
     "BP-MSG-20261224-070",
     "BP-MSG-20261224-071",
-    "BP-MSG-20261224-072"
+    "BP-MSG-20261224-072",
+    "BP-MSG-20261225-073"
   ],
-  "reply_commit": "fbf3721c77b1412ccf019a4c7cf1e9a11c9877c0",
-  "read_back_status": "072: published main head verified; report text and independent Git blob identity match; envelope and regenerated 35-entry manifest row agree; original artifact read back in Base64 and independently decoded, rehashed and compared byte-for-byte (966 bytes, SHA-256 056974c60dff7229fd18589531da6a2cd762a030a00ceef2f7b09dda3542f505).",
-  "ack_status": "Earlier dispositions preserved; partial original artifact preservation filed in 072; no new acknowledgement; 069 remains in-progress.",
+  "reply_commit": "24097f9afd70d8be01ae298756f1324c26b3151e",
+  "read_back_status": "073: main head, ZIP Base64 readback SHA-256 and Git blob identity, body SHA-256, envelope and 36-entry manifest row verified; checkpoint retrieved. ZIP 6296 bytes; SHA-256 0358174cb2b1abab05dcdbb17a76fa40c6e31cfc2a6c4d5d6da146cde9b0d3bd.",
+  "ack_status": "Prior dispositions retained; report 073 adds L1 original preservation, not an acknowledgement. 069 remains in-progress.",
   "previous_reply_commits": [
     {
       "id": "BP-MSG-20261224-070",
@@ -20,16 +21,20 @@
     {
       "id": "BP-MSG-20261224-071",
       "commit": "5ace7c99e719b1999ca40584de6e7e017a5afc5c"
+    },
+    {
+      "id": "BP-MSG-20261224-072",
+      "commit": "fbf3721c77b1412ccf019a4c7cf1e9a11c9877c0"
     }
   ],
-  "last_reviewed_utc": "2026-12-24T08:54:06Z",
+  "last_reviewed_utc": "2026-12-25T08:15:45Z",
   "component_states": {
     "attribution_correction": "accepted after direct record review",
     "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
     "rule45": "adopted; independently authored CHANGELOG committed",
     "generation2_source": "committed at 02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
     "generation2_execution": "NOT_EXECUTED; no dispatch; Round6 OPEN",
-    "original_evidence_preservation": "1 of 10 original artifacts permanently committed and exact-byte readback verified (17501861989); other nine remain unverified for permanent preservation"
+    "original_evidence_preservation": "2 of 10 original artifacts permanently committed and readback verified (17501861989 and 17501098755); eight remain unverified for permanent preservation"
   },
   "processed_ledger_updated": false
 }
