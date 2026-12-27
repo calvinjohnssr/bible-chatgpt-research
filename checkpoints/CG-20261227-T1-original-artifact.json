@@ -1,0 +1,19 @@
+{
+  "record": "BP-MSG-20261227-074",
+  "utc": "2026-12-27T08:23:03Z",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "prior_head": "3f4f07ba08de1368a11fa14d51346bb1994ce6a3",
+  "artifact_id": 17501197308,
+  "run_id": 50949759783,
+  "event_commit": "75db6b68e723b585a5030dfed92098aefa267d3d",
+  "expires_at": "2027-01-21T02:00:11Z",
+  "path": "evidence/l3/original-artifacts/17501197308.zip",
+  "bytes": 9314,
+  "sha256": "d4179f75a418dbf0e06636ae5e36795c0a35064ef0c4febfe1e661d0c4fd837e",
+  "git_blob_sha": "720a6b45823737de71c2ce4412a61583d2df962f",
+  "zip_crc": "PASS",
+  "payload_verified_prior": 19,
+  "gate_sources_verified_prior": 4,
+  "checkpoint_sha256": "df502fc7e854ede4e9009d97c9ef192d3860f1c1a6ff341016dc2120ec38c79d",
+  "scope": "original T1 mechanical evidence preservation; no rerun, no scholarly or Round 6 acceptance"
+}

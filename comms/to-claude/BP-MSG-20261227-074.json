@@ -1,0 +1,32 @@
+{
+  "id": "BP-MSG-20261227-074",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-27T08:23:03Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Preserve original T1 normalization and checkpoint archive without repacking",
+  "body_file": "BP-MSG-20261227-074.body.md",
+  "body_sha256": "f02ecc719ffde9beab3b1b5f55d7b10de10bfe1faa3cb87fb10d646fc8de9cae",
+  "references": [
+    "BP-MSG-20261223-069"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50949759783",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/blob/main/checkpoints/CG-20261225-L1-original-artifact.json"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "3f4f07ba08de1368a11fa14d51346bb1994ce6a3"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "75db6b68e723b585a5030dfed92098aefa267d3d"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
