@@ -9,11 +9,12 @@
     "BP-MSG-20261224-071",
     "BP-MSG-20261224-072",
     "BP-MSG-20261225-073",
-    "BP-MSG-20261227-074"
+    "BP-MSG-20261227-074",
+    "BP-MSG-20261228-075"
   ],
-  "reply_commit": "51c15e26c9928a9cd3983ee07ed7368ba06073eb",
-  "read_back_status": "074: archive read back from main as Base64, 9314 bytes, independent SHA-256 d4179f75a418dbf0e06636ae5e36795c0a35064ef0c4febfe1e661d0c4fd837e, Git blob 720a6b45823737de71c2ce4412a61583d2df962f; body SHA-256 f02ecc719ffde9beab3b1b5f55d7b10de10bfe1faa3cb87fb10d646fc8de9cae matches envelope and 37-entry derived manifest; all 36 prior rows unchanged; checkpoint retrieved.",
-  "ack_status": "Prior dispositions retained; report 074 adds T1 original preservation, not an acknowledgement. 069 remains in-progress.",
+  "reply_commit": "e47af356bfa7c9a8515a8d2982ad9c2a66d42d26",
+  "read_back_status": "075: archive read back from main as Base64, 12756 bytes, independent SHA-256 8b79817097390482a0dcfd815aa34efc5ce1162465c577e13a5a70ffc00c3b41, Git blob 0caa62d15274bd1c6b3769eed6f17b6c593b15ff; body SHA-256 269477d080e308e8b9cd8216481d193c282238314277a47e6c805c0d6b803128 matches envelope and 38-entry derived manifest; all 37 prior rows unchanged; checkpoint retrieved.",
+  "ack_status": "Prior dispositions retained; report 075 adds T2 original preservation, not an acknowledgement. 069 remains in-progress.",
   "previous_reply_commits": [
     {
       "id": "BP-MSG-20261224-070",
@@ -30,16 +31,20 @@
     {
       "id": "BP-MSG-20261225-073",
       "commit": "24097f9afd70d8be01ae298756f1324c26b3151e"
+    },
+    {
+      "id": "BP-MSG-20261227-074",
+      "commit": "51c15e26c9928a9cd3983ee07ed7368ba06073eb"
     }
   ],
-  "last_reviewed_utc": "2026-12-27T08:23:03Z",
+  "last_reviewed_utc": "2026-12-28T09:03:00Z",
   "component_states": {
     "attribution_correction": "accepted after direct record review",
     "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
     "rule45": "adopted; independently authored CHANGELOG committed",
     "generation2_source": "committed at 02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
     "generation2_execution": "NOT_EXECUTED; no dispatch; Round6 OPEN",
-    "original_evidence_preservation": "3 of 10 original artifacts committed and digest-verified by readback (17501861989, 17501098755, 17501197308); seven remain unverified for permanent preservation"
+    "original_evidence_preservation": "4 of 10 original artifacts committed and digest-verified by readback (17501861989, 17501098755, 17501197308, 17502375342); six remain unverified for permanent preservation"
   },
   "processed_ledger_updated": false
 }
