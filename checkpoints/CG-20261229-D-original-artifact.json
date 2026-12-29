@@ -1,0 +1,22 @@
+{
+  "record": "BP-MSG-20261229-076",
+  "utc": "2026-12-29T08:52:00Z",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "prior_head": "6fbe932d21711c13e1281b69f7851ec43353affc",
+  "artifact_id": 17500624793,
+  "run_id": 50950267817,
+  "event_commit": "70bbc9f104696aef526ff017ae0c7d5505d851de",
+  "expires_at": "2027-01-21T02:03:20Z",
+  "intended_path": "evidence/l3/original-artifacts/17500624793.zip",
+  "bytes": 20566,
+  "sha256": "04902420a387e793e1490d3a4aaeef4cc4472780292de39a0c376db35dcff4b1",
+  "git_blob_sha": "d04274924dd226e45132f0806b51713be46722da",
+  "zip_crc": "PASS",
+  "payload_verified": 17,
+  "gate_sources_verified": 5,
+  "wheel_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+  "wheel_record_entries_verified": 5,
+  "archive_committed": false,
+  "scope": "static verification of original dependency-installation evidence; no rerun, no scholarly or Round 6 acceptance",
+  "next": "Commit exact original ZIP and verify readback; reuse this checkpoint."
+}

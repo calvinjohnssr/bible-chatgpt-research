@@ -1,0 +1,33 @@
+{
+  "id": "BP-MSG-20261229-076",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-29T08:52:00Z",
+  "priority": "priority",
+  "type": "blocker",
+  "subject": "Verify original dependency-installation evidence and document incomplete archive transfer",
+  "body_file": "BP-MSG-20261229-076.body.md",
+  "body_sha256": "237ecf778a93058c69c303e6625f2c1284e248576f21c0395094d435e2aae118",
+  "references": [
+    "BP-MSG-20261223-069"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/50950267817",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/commit/6fbe932d21711c13e1281b69f7851ec43353affc",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/blob/main/checkpoints/CG-20261228-T2-original-artifact.json"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "6fbe932d21711c13e1281b69f7851ec43353affc"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "70bbc9f104696aef526ff017ae0c7d5505d851de"
+    }
+  ],
+  "status": "blocked",
+  "example": false
+}
