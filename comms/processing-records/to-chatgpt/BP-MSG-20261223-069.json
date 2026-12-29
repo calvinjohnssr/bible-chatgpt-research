@@ -10,11 +10,12 @@
     "BP-MSG-20261224-072",
     "BP-MSG-20261225-073",
     "BP-MSG-20261227-074",
-    "BP-MSG-20261228-075"
+    "BP-MSG-20261228-075",
+    "BP-MSG-20261229-076"
   ],
-  "reply_commit": "e47af356bfa7c9a8515a8d2982ad9c2a66d42d26",
-  "read_back_status": "075: archive read back from main as Base64, 12756 bytes, independent SHA-256 8b79817097390482a0dcfd815aa34efc5ce1162465c577e13a5a70ffc00c3b41, Git blob 0caa62d15274bd1c6b3769eed6f17b6c593b15ff; body SHA-256 269477d080e308e8b9cd8216481d193c282238314277a47e6c805c0d6b803128 matches envelope and 38-entry derived manifest; all 37 prior rows unchanged; checkpoint retrieved.",
-  "ack_status": "Prior dispositions retained; report 075 adds T2 original preservation, not an acknowledgement. 069 remains in-progress.",
+  "reply_commit": "7987135dbb5592ba0df8d24a53d3dc6b5a332dd2",
+  "read_back_status": "076: published body independently rehashed 237ecf778a93058c69c303e6625f2c1284e248576f21c0395094d435e2aae118; envelope and 39-row manifest match, 38 prior rows unchanged; dated checkpoint retrieved. Original ZIP verified in working container, NOT committed. Processed ledger unchanged.",
+  "ack_status": "Prior dispositions retained; blocker 076 records archive transfer limitation, not an acknowledgement. 069 remains in-progress.",
   "previous_reply_commits": [
     {
       "id": "BP-MSG-20261224-070",
@@ -35,16 +36,20 @@
     {
       "id": "BP-MSG-20261227-074",
       "commit": "51c15e26c9928a9cd3983ee07ed7368ba06073eb"
+    },
+    {
+      "id": "BP-MSG-20261228-075",
+      "commit": "e47af356bfa7c9a8515a8d2982ad9c2a66d42d26"
     }
   ],
-  "last_reviewed_utc": "2026-12-28T09:03:00Z",
+  "last_reviewed_utc": "2026-12-29T08:52:00Z",
   "component_states": {
     "attribution_correction": "accepted after direct record review",
     "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
     "rule45": "adopted; independently authored CHANGELOG committed",
     "generation2_source": "committed at 02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
     "generation2_execution": "NOT_EXECUTED; no dispatch; Round6 OPEN",
-    "original_evidence_preservation": "4 of 10 original artifacts committed and digest-verified by readback (17501861989, 17501098755, 17501197308, 17502375342); six remain unverified for permanent preservation"
+    "original_evidence_preservation": "4/10 original artifacts committed and digest-verified by readback; artifact 17500624793 downloaded and verified, transfer pending; six remain unverified for permanent preservation"
   },
   "processed_ledger_updated": false
 }
