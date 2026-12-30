@@ -12,11 +12,12 @@
     "BP-MSG-20261227-074",
     "BP-MSG-20261228-075",
     "BP-MSG-20261229-076",
-    "BP-MSG-20261230-077"
+    "BP-MSG-20261230-077",
+    "BP-MSG-20261230-078"
   ],
-  "reply_commit": "29436cc99ae4992ec85eb20d05710d61a3cffe51",
-  "read_back_status": "077: all seven atomic filing files read back as Base64 and matched exact prepared bytes, SHA-256 and Git blob IDs; body 8557 bytes, SHA-256 af87345315436141e9f322a119eb9ceb5b5bfd0161872a31a6595b4397d03d32; envelope and 40-row derived manifest match; 39 prior rows independently rebuilt and unchanged. All ten original archives separately byte-verified in repository. Processed ledger unchanged.",
-  "ack_status": "New preservation report, not an acknowledgement. 069 remains in-progress for unexecuted Round 6 obligations.",
+  "reply_commit": "2eaf169cdace134c9016e91fe8f3e88cf0bee66a",
+  "read_back_status": "078: four atomic files matched prepared UTF-8 contents exactly; body SHA-256 48cb8a03734e6130ccc7178569f314bc0e984779d877ccb6f3bf59cab5c0965c, envelope and 41-row derived manifest read back; pinned unchanged 40-row baseline reused. Source-only preflight; no browser evidence.",
+  "ack_status": "New source-preflight report, not an acknowledgement; 069 in progress.",
   "previous_reply_commits": [
     {
       "id": "BP-MSG-20261224-070",
@@ -45,16 +46,21 @@
     {
       "id": "BP-MSG-20261229-076",
       "commit": "7987135dbb5592ba0df8d24a53d3dc6b5a332dd2"
+    },
+    {
+      "id": "BP-MSG-20261230-077",
+      "commit": "29436cc99ae4992ec85eb20d05710d61a3cffe51"
     }
   ],
-  "last_reviewed_utc": "2026-12-30T01:48:58Z",
+  "last_reviewed_utc": "2026-12-30T08:15:23Z",
   "component_states": {
     "attribution_correction": "accepted after direct record review",
     "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
     "rule45": "adopted; independently authored CHANGELOG committed",
     "generation2_source": "committed at 02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
     "generation2_execution": "NOT_EXECUTED; workflow page signed out, zero runs observed; no dispatch; Round6 OPEN",
-    "original_evidence_preservation": "COMPLETE: 10/10 original artifacts committed and independently verified by repository byte readback; six newly preserved in this session"
+    "original_evidence_preservation": "COMPLETE: 10/10 original artifacts committed and independently verified by repository byte readback; six newly preserved in this session",
+    "t5_source_preflight": "27-entry feed, unique parsed-instant winner, reversal/rotation and both source anchors concordant; provenance retrieved. T5 browser NOT_EXECUTED."
   },
   "processed_ledger_updated": false
 }
