@@ -1,0 +1,20 @@
+{
+  "artifact_id": 17500624793,
+  "run_id": 50950267817,
+  "event_commit": "70bbc9f104696aef526ff017ae0c7d5505d851de",
+  "source_url": "https://api.github.com/repos/calvinjohnssr/bible-chatgpt-research/actions/artifacts/17500624793",
+  "expires_at": "2027-01-21T02:03:20Z",
+  "bytes": 20566,
+  "sha256": "04902420a387e793e1490d3a4aaeef4cc4472780292de39a0c376db35dcff4b1",
+  "git_blob_sha": "d04274924dd226e45132f0806b51713be46722da",
+  "zip_crc": "PASS",
+  "unique_members": 18,
+  "payload_entries_verified": 17,
+  "payload_coverage": "EXACT",
+  "gate_sources_verified": 5,
+  "archived_gate": "PASS",
+  "archived_exit_code": "0",
+  "source": "Original ZIP bytes returned by GitHub Actions artifact download; not reconstructed",
+  "scope": "Static archive and identity verification only; no archived code executed or acceptance status advanced",
+  "repository_path": "evidence/l3/original-artifacts/17500624793.zip"
+}
