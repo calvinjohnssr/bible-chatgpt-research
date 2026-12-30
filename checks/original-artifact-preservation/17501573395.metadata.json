@@ -1,0 +1,20 @@
+{
+  "id": 17501573395,
+  "node_id": "MDg6QXJ0aWZhY3QxNzUwMTU3MzM5NQ==",
+  "name": "chatgpt-exec-50952060673",
+  "size_in_bytes": 10967,
+  "url": "https://api.github.com/repos/calvinjohnssr/bible-chatgpt-research/actions/artifacts/17501573395",
+  "archive_download_url": "https://api.github.com/repos/calvinjohnssr/bible-chatgpt-research/actions/artifacts/17501573395/zip",
+  "expired": false,
+  "digest": "sha256:68049480d8a79cd3a9dd7ae2a707e811a30c1678a49d3ceba89cfa3706f8363b",
+  "created_at": "2026-12-22T02:14:49Z",
+  "updated_at": "2026-12-22T02:14:49Z",
+  "expires_at": "2027-01-21T02:14:48Z",
+  "workflow_run": {
+    "id": 50952060673,
+    "repository_id": 1502770422,
+    "head_repository_id": 1502770422,
+    "head_branch": "main",
+    "head_sha": "5f27a1506446d4e62aa0d063b8fa47cce1b738f0"
+  }
+}
