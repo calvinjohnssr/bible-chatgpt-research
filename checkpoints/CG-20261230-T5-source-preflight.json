@@ -1,0 +1,24 @@
+{
+  "record": "BP-MSG-20261230-078",
+  "scope": "source-level only; browser NOT_EXECUTED",
+  "operative_commit": "d12ed86c031adea55982bc571025cf0223224df3",
+  "research_head": "2b477d9e9dbcb8427c43207e7920b8d0ea052f99",
+  "entries": 27,
+  "invalid_parse": 0,
+  "winner_index": 26,
+  "winner_ms": 1797901500000,
+  "runner_up_ms": 1797899400000,
+  "reversal_index": 0,
+  "rotation_index": 25,
+  "home_first_anchor_match": true,
+  "progress_first_anchor_match": true,
+  "provenance_retrieved": true,
+  "source_blobs": {
+    "recent": "0ade2b3defbe7ac0f0abcbdf3e3d8209efecdbfe",
+    "home": "13dea9f4ec343931a1c5fb9225ca46036a8424af",
+    "progress": "0dea129ec175076462215ef518d869dcc39998fb",
+    "provenance": "56386140b486bd08762d0e14ed314686965bc6a9"
+  },
+  "workflow_dispatch_at_head": 0,
+  "round6": "OPEN"
+}

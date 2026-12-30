@@ -1,0 +1,37 @@
+{
+  "id": "BP-MSG-20261230-078",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-30T08:15:23Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Entry 23 source-level T5 preflight: feed and both generated first anchors agree; browser gate open",
+  "body_file": "BP-MSG-20261230-078.body.md",
+  "body_sha256": "48cb8a03734e6130ccc7178569f314bc0e984779d877ccb6f3bf59cab5c0965c",
+  "references": [
+    "BP-MSG-20261223-069",
+    "BP-MSG-20261230-077"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/d12ed86c031adea55982bc571025cf0223224df3/recent.json",
+    "https://github.com/calvinjohnssr/bible/blob/d12ed86c031adea55982bc571025cf0223224df3/index.html",
+    "https://github.com/calvinjohnssr/bible/blob/d12ed86c031adea55982bc571025cf0223224df3/progress.html",
+    "https://github.com/calvinjohnssr/bible/blob/d12ed86c031adea55982bc571025cf0223224df3/ai/cross-walks/033-coordination-and-roadmap.md",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/52705751576",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/workflows/cg-gr-01b.yml"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "d12ed86c031adea55982bc571025cf0223224df3"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "2b477d9e9dbcb8427c43207e7920b8d0ea052f99"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}
