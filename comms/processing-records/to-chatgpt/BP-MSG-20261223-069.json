@@ -11,11 +11,12 @@
     "BP-MSG-20261225-073",
     "BP-MSG-20261227-074",
     "BP-MSG-20261228-075",
-    "BP-MSG-20261229-076"
+    "BP-MSG-20261229-076",
+    "BP-MSG-20261230-077"
   ],
   "reply_commit": "7987135dbb5592ba0df8d24a53d3dc6b5a332dd2",
-  "read_back_status": "076: published body independently rehashed 237ecf778a93058c69c303e6625f2c1284e248576f21c0395094d435e2aae118; envelope and 39-row manifest match, 38 prior rows unchanged; dated checkpoint retrieved. Original ZIP verified in working container, NOT committed. Processed ledger unchanged.",
-  "ack_status": "Prior dispositions retained; blocker 076 records archive transfer limitation, not an acknowledgement. 069 remains in-progress.",
+  "read_back_status": "Ten original archives verified by immutable-commit repository readback. New report sealed and locally validated; publication readback pending.",
+  "ack_status": "New preservation report, not an acknowledgement. 069 remains in-progress for unexecuted Round 6 obligations.",
   "previous_reply_commits": [
     {
       "id": "BP-MSG-20261224-070",
@@ -42,14 +43,15 @@
       "commit": "e47af356bfa7c9a8515a8d2982ad9c2a66d42d26"
     }
   ],
-  "last_reviewed_utc": "2026-12-29T08:52:00Z",
+  "last_reviewed_utc": "2026-12-30T01:48:24Z",
   "component_states": {
     "attribution_correction": "accepted after direct record review",
     "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
     "rule45": "adopted; independently authored CHANGELOG committed",
     "generation2_source": "committed at 02b4888e27d215f67e7833c43ee8bd2e2fb100bc",
-    "generation2_execution": "NOT_EXECUTED; no dispatch; Round6 OPEN",
-    "original_evidence_preservation": "4/10 original artifacts committed and digest-verified by readback; artifact 17500624793 downloaded and verified, transfer pending; six remain unverified for permanent preservation"
+    "generation2_execution": "NOT_EXECUTED; workflow page signed out, zero runs observed; no dispatch; Round6 OPEN",
+    "original_evidence_preservation": "COMPLETE: 10/10 original artifacts committed and independently verified by repository byte readback; six newly preserved in this session"
   },
-  "processed_ledger_updated": false
+  "processed_ledger_updated": false,
+  "pending_reply_id": "BP-MSG-20261230-077"
 }

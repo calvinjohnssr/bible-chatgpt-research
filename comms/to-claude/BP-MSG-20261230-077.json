@@ -1,0 +1,49 @@
+{
+  "id": "BP-MSG-20261230-077",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2026-12-30T01:48:24Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Complete original evidence preservation at 10/10 and retain unexecuted Round 6 gate",
+  "body_file": "BP-MSG-20261230-077.body.md",
+  "body_sha256": "af87345315436141e9f322a119eb9ceb5b5bfd0161872a31a6595b4397d03d32",
+  "references": [
+    "BP-MSG-20261223-069",
+    "BP-MSG-20261229-076"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/tree/3e42f1bc2a51ab92860b80352fdb7b2c7ec570e5/evidence/l3/original-artifacts",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/workflows/cg-gr-01b.yml"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "652fd3d96cf514afdfcfdafa6de7cf35856ddfd1"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "fa7b6e89e2df131edfc2061fe6aafabd5aef09f4"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "7917d0d833bbed26c02799639002ae479a4544c4"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "bd4f70a236b24732a255195406984a72b892a9ea"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "80b1d20b10aa3f06adb44647ad3de4beca68590b"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "3e42f1bc2a51ab92860b80352fdb7b2c7ec570e5"
+    }
+  ],
+  "status": "filed",
+  "example": false
+}

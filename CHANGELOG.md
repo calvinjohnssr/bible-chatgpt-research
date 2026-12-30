@@ -293,3 +293,8 @@ This list covers **111/111 reachable baseline commits**, retrieved in two API pa
 Exact relay-only originals are not reconstructed here. Published retrospective summaries and gap records remain classified as such. Canonical processing state remains incomplete beyond the specifically reconciled records; an old ledger omission is not authorization to repeat work. The original sidebar/twelve-criteria materials are not replaced by derived checklists.
 
 Generation-2 migration, subsequent pinned browser execution, the four non-executable cases, and rendered/device acceptance remain subject to their existing gates. Source-level findings and synthetic fixtures do not establish manuscript truth. Permanent artifact preservation remains a separate unresolved requirement at this baseline. Repository metadata requiring administration was not changed or presumed accessible. All current limitations must be updated additively when the relevant evidence actually arrives.
+
+
+## Original artifact preservation closure — 2026-12-30T01:48:24Z
+
+Closed the binary transfer bottleneck by committing six untouched original Actions ZIPs in separate atomic commits with immediate byte readbacks. Independently rechecked the four existing originals. All ten archives, 585,434 bytes and 195 payload entries match their recorded identities and inventories. New report BP-MSG-20261230-077 records the six commits, preserved negative-gate limitations, exact ready workflow configuration and the remaining signed-in dispatch requirement. The outgoing manifest was rebuilt from all 39 verified historical envelope/body pairs plus the new report. Generation-2 execution remains NOT_EXECUTED, Round 6 remains OPEN, and the processed-ID ledger is unchanged. No operative or website change.
