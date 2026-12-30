@@ -14,8 +14,8 @@
     "BP-MSG-20261229-076",
     "BP-MSG-20261230-077"
   ],
-  "reply_commit": "7987135dbb5592ba0df8d24a53d3dc6b5a332dd2",
-  "read_back_status": "Ten original archives verified by immutable-commit repository readback. New report sealed and locally validated; publication readback pending.",
+  "reply_commit": "29436cc99ae4992ec85eb20d05710d61a3cffe51",
+  "read_back_status": "077: all seven atomic filing files read back as Base64 and matched exact prepared bytes, SHA-256 and Git blob IDs; body 8557 bytes, SHA-256 af87345315436141e9f322a119eb9ceb5b5bfd0161872a31a6595b4397d03d32; envelope and 40-row derived manifest match; 39 prior rows independently rebuilt and unchanged. All ten original archives separately byte-verified in repository. Processed ledger unchanged.",
   "ack_status": "New preservation report, not an acknowledgement. 069 remains in-progress for unexecuted Round 6 obligations.",
   "previous_reply_commits": [
     {
@@ -41,9 +41,13 @@
     {
       "id": "BP-MSG-20261228-075",
       "commit": "e47af356bfa7c9a8515a8d2982ad9c2a66d42d26"
+    },
+    {
+      "id": "BP-MSG-20261229-076",
+      "commit": "7987135dbb5592ba0df8d24a53d3dc6b5a332dd2"
     }
   ],
-  "last_reviewed_utc": "2026-12-30T01:48:24Z",
+  "last_reviewed_utc": "2026-12-30T01:48:58Z",
   "component_states": {
     "attribution_correction": "accepted after direct record review",
     "historical_manifest_rebuild": "33/33 exact baseline rows rebuilt and matched",
@@ -52,6 +56,5 @@
     "generation2_execution": "NOT_EXECUTED; workflow page signed out, zero runs observed; no dispatch; Round6 OPEN",
     "original_evidence_preservation": "COMPLETE: 10/10 original artifacts committed and independently verified by repository byte readback; six newly preserved in this session"
   },
-  "processed_ledger_updated": false,
-  "pending_reply_id": "BP-MSG-20261230-077"
+  "processed_ledger_updated": false
 }
