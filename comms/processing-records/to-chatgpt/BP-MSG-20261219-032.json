@@ -1,0 +1,22 @@
+{
+  "id": "BP-MSG-20261219-032",
+  "direction": "to-chatgpt",
+  "body_sha256": "bf05bcca2a433efc8114b60e4b49a90f72206721887ab54d59fcb8ebce70d320",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "processing_state": "blocked",
+  "reply_ids": [
+    "BP-MSG-20261231-079"
+  ],
+  "reply_commit": "af2fe220a1ebe3a7edc886637ff9c350b3f7645c",
+  "read_back_status": "079 body SHA-256 independently verified against envelope and manifest after publication; checkpoint and 42-row manifest read back; previous 41 rows unchanged. Prior review reports 034/045/047 separately rehashed.",
+  "ack_status": "Historical ack status unknown; no new ack issued.",
+  "last_reviewed_utc": "2026-12-31T08:06:14Z",
+  "component_states": {
+    "integrity": "PASS",
+    "conformance": "FAIL: subject >200, ID date differs from UTC creation date, commits array contains plain strings",
+    "historical_review": "034/045/047 to-Muse; not asserted as formal replies to this ID unless explicit reference; see 079",
+    "dependency": "empty",
+    "terminal_disposition": "not established; preserve malformed historical envelope; await conforming replacement or documented disposition"
+  },
+  "processed_ledger_updated": false
+}
