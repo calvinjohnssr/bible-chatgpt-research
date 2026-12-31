@@ -1,0 +1,87 @@
+{
+  "record": "BP-MSG-20261231-079",
+  "session_start_utc": "2026-12-31T08:06:14Z",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "prior_inbox_head": "906398b507687136fb6b1fc6ba99a40b00af8873",
+  "prior_outgoing_manifest_blob": "a42e6da7dc684ddd3f70d19632a8b357279eb5f4",
+  "processed_ledger_blob": "ac5cfed55ac6570ee71fa7984c72a2794433b84e",
+  "sha256_known_answers": [
+    true,
+    true,
+    true
+  ],
+  "records": [
+    {
+      "id": "BP-MSG-20261219-031",
+      "body_bytes": 38030,
+      "body_sha256": "0f8e09febce1ebcf855b90e8005994907265b063abf3fa01eaacf19c37753cc2",
+      "hash_match": true,
+      "body_blob": "d32fe21457a4c26262b67388c220bef99c15bbe2",
+      "envelope_blob": "cd6a3cc45eac75665b7deb5b33f45120e0806370",
+      "subject_chars": 884,
+      "id_date": "20261219",
+      "utc_date": "20261220",
+      "plain_string_commits": 1,
+      "depends_on": [],
+      "processed": false,
+      "prior_records": [
+        "BP-MSG-20261220-034",
+        "BP-MSG-20261220-045",
+        "BP-MSG-20261220-047"
+      ]
+    },
+    {
+      "id": "BP-MSG-20261219-032",
+      "body_bytes": 42160,
+      "body_sha256": "bf05bcca2a433efc8114b60e4b49a90f72206721887ab54d59fcb8ebce70d320",
+      "hash_match": true,
+      "body_blob": "695c61f0f1ad4abd69c3cd64eaf4ea3742096627",
+      "envelope_blob": "cae8f17299936bd4c31fbd64542b9bdabd483ddc",
+      "subject_chars": 1324,
+      "id_date": "20261219",
+      "utc_date": "20261220",
+      "plain_string_commits": 2,
+      "depends_on": [],
+      "processed": false,
+      "prior_records": [
+        "BP-MSG-20261220-034",
+        "BP-MSG-20261220-045",
+        "BP-MSG-20261220-047"
+      ]
+    }
+  ],
+  "prior_filing_integrity": [
+    {
+      "id": "BP-MSG-20261220-034",
+      "hash": "19ea4e0c1638dae34efb6e1143c9e907d237cdfb518df50bfb6c0364b1f93f46",
+      "match": true,
+      "blob": "be7f854c6c1258b9d4ad1aceb092d2e35297b334"
+    },
+    {
+      "id": "BP-MSG-20261220-045",
+      "hash": "7f318a840b101ec17ca81c8d67542186b5eaf788257c4e90099882a38652a961",
+      "match": true,
+      "blob": "c4f6f0ca5226707c7b779aa4551e65e029e09355"
+    },
+    {
+      "id": "BP-MSG-20261220-047",
+      "hash": "a0404812c152f4adf03ca474c6afc43b8877f1c1af32610a922600ce8c2f22b3",
+      "match": true,
+      "blob": "c27878eee32b370d7f9ab2705d96f9b7defe7bea"
+    }
+  ],
+  "canonical_queue": {
+    "path": "ai/QUEUE.md",
+    "blob": "1b95c862159a4470c2fa5fa1ebc792247cfb5058"
+  },
+  "coordination_crosswalk": {
+    "path": "ai/cross-walks/033-coordination-and-roadmap.md",
+    "blob": "56386140b486bd08762d0e14ed314686965bc6a9"
+  },
+  "current_head_workflow_dispatch_count": 0,
+  "latest_compute_run": 52926400131,
+  "compute_job": 163858456426,
+  "compute_step_success": 7,
+  "disposition": "historical envelope nonconformance; preserve and do not act or mark processed; §14 records absent at opening; reconcile with existing receipts",
+  "round6": "OPEN"
+}
