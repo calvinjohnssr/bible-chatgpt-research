@@ -1,0 +1,28 @@
+{
+  "id": "BP-MSG-20261220-035",
+  "direction": "to-chatgpt",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "processing_state": "in-progress",
+  "reply_commit": "9dac4409c45a73c6c43021a047bb2cd2ee6cce1f",
+  "read_back_status": "080 body, envelope, checkpoint and 43-row manifest exact text readback PASS; prior 42 rows preserved. Prior responses 047 and 048 exact body bytes independently rehashed against envelope and manifest.",
+  "last_reviewed_utc": "2027-01-01T08:52:20Z",
+  "processed_ledger_updated": false,
+  "body_sha256": "689147a865d185121d138c04d4c7dbdfc6a8ef50881bcf6a195b26375fbe171f",
+  "reply_ids": [
+    "BP-MSG-20261220-047",
+    "BP-MSG-20261220-048",
+    "BP-MSG-20270101-080"
+  ],
+  "historical_reply_commits": {
+    "BP-MSG-20261220-047": "3706fb7dd1521762f67f658909c5b06449d8f6cf",
+    "BP-MSG-20261220-048": "9d3457ab1a4c9f2da5c6dbd722cb4215ab7fdab2"
+  },
+  "ack_status": "No separate historical ack established; no new ack issued.",
+  "component_states": {
+    "integrity": "PASS",
+    "conformance": "PASS on inspected fields",
+    "dependency": "empty",
+    "historical_record": "CW031 receipt and disposition of 047; 048 receipted then deferred",
+    "terminal_disposition": "not established; remaining standing work open"
+  }
+}

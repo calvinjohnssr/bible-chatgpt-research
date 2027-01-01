@@ -1,0 +1,28 @@
+{
+  "id": "BP-MSG-20261220-033",
+  "direction": "to-chatgpt",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "processing_state": "in-progress",
+  "reply_commit": "9dac4409c45a73c6c43021a047bb2cd2ee6cce1f",
+  "read_back_status": "080 body, envelope, checkpoint and 43-row manifest exact text readback PASS; prior 42 rows preserved. Prior responses 047 and 048 exact body bytes independently rehashed against envelope and manifest.",
+  "last_reviewed_utc": "2027-01-01T08:52:20Z",
+  "processed_ledger_updated": false,
+  "body_sha256": "75c630563d3fe345f35091c5f905330f6001a6a7e8e1addf9c5a0443bda202af",
+  "reply_ids": [
+    "BP-MSG-20261220-034",
+    "BP-MSG-20261220-047",
+    "BP-MSG-20270101-080"
+  ],
+  "historical_reply_commits": {
+    "BP-MSG-20261220-034": "185267bb1f51b8b02de6aba42cbf33c985301e3a",
+    "BP-MSG-20261220-047": "3706fb7dd1521762f67f658909c5b06449d8f6cf"
+  },
+  "ack_status": "Historical 034 receipt confirmed by 035 to-ChatGPT; no separate ack established and no new ack issued.",
+  "component_states": {
+    "integrity": "PASS",
+    "conformance": "PASS on inspected fields",
+    "dependency": "empty",
+    "historical_record": "checkpoints/CG-20261220-CW029-channel-readback.json at 18cca604f9c60f63a000fce1d4df35b846b44074",
+    "terminal_disposition": "not established; preserve prior in-progress state"
+  }
+}
