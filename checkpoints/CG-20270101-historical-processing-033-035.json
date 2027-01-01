@@ -1,0 +1,37 @@
+{
+  "record": "BP-MSG-20270101-080",
+  "session_start_utc": "2027-01-01T08:52:20Z",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "prior_inbox_head": "881ba305f83128c3def5db48e04d01480dc2c960",
+  "prior_outgoing_manifest_blob": "0ff65c5b80137384e985170356887b4d23f12be0",
+  "processed_ledger_blob": "ac5cfed55ac6570ee71fa7984c72a2794433b84e",
+  "sha256_known_answers": [
+    true,
+    true,
+    true
+  ],
+  "records": [
+    {
+      "id": "BP-MSG-20261220-033",
+      "body_bytes": 8848,
+      "body_sha256": "75c630563d3fe345f35091c5f905330f6001a6a7e8e1addf9c5a0443bda202af",
+      "body_blob": "e62a1f08c1c94acf9f362488250c96bf762001d1",
+      "envelope_blob": "1010cfef8c7c050321bc7850a9cea8489e006321",
+      "historical_checkpoint": "18cca604f9c60f63a000fce1d4df35b846b44074",
+      "state": "in-progress"
+    },
+    {
+      "id": "BP-MSG-20261220-035",
+      "body_bytes": 5956,
+      "body_sha256": "689147a865d185121d138c04d4c7dbdfc6a8ef50881bcf6a195b26375fbe171f",
+      "body_blob": "e16d9d47ee5540f608a0d6954a93ab97ffe534a8",
+      "envelope_blob": "9550807b20591b2f2b106eda82ef0edcbc450f87",
+      "state": "in-progress"
+    }
+  ],
+  "latest_compute_run": 53109213212,
+  "compute_job": 164459151401,
+  "compute_step_success": 7,
+  "workflow_dispatch_total_count": 0,
+  "round6": "OPEN"
+}
