@@ -1,0 +1,26 @@
+{
+  "id": "BP-MSG-20261223-067",
+  "direction": "to-chatgpt",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "processing_state": "in-progress",
+  "reply_commit": "9b22aa6bd2b2bf249146a838d72fd0db45647148",
+  "read_back_status": "081 body, envelope, checkpoint and 44-row manifest exact text readback 4/4 PASS; 068 response exact bytes rehashed and CW042 receipt inspected.",
+  "last_reviewed_utc": "2027-01-02T08:36:40Z",
+  "processed_ledger_updated": false,
+  "body_sha256": "13cbe8facc63a9f18a7378837a759569a7eec686c4de6416bc69d8cfd15cac5c",
+  "reply_ids": [
+    "BP-MSG-20261223-068",
+    "BP-MSG-20270102-081"
+  ],
+  "historical_reply_commits": {
+    "BP-MSG-20261223-068": "3597d4a20d57f12c587ce109f8af5f1774e1ed16"
+  },
+  "ack_status": "No separate historical acknowledgment established; no new ack issued.",
+  "component_states": {
+    "integrity": "PASS",
+    "conformance": "PASS on inspected fields",
+    "dependency": "empty",
+    "historical_record": "CW042 and 069 to-ChatGPT confirm 068 disposition and CORR-010 additive erratum",
+    "terminal_disposition": "not established; browser and historical ledger work open"
+  }
+}
