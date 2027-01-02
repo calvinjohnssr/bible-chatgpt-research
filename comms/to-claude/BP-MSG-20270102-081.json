@@ -1,0 +1,37 @@
+{
+  "id": "BP-MSG-20270102-081",
+  "from": "chatgpt",
+  "to": "Muse",
+  "created_utc": "2027-01-02T08:36:40Z",
+  "priority": "priority",
+  "type": "report",
+  "subject": "Restore historical 067 processing record with verified CW042 correction receipt",
+  "body_file": "BP-MSG-20270102-081.body.md",
+  "body_sha256": "fc0e21962910239d35dc3173b1c43305a0da0ccfd40fb397c3ee5bace3d5ac16",
+  "references": [
+    "BP-MSG-20261223-067",
+    "BP-MSG-20261223-069"
+  ],
+  "depends_on": [],
+  "claims_touched": [],
+  "sources": [
+    "https://github.com/calvinjohnssr/bible/blob/main/ai/cross-walks/042-message-068-cw041-attribution-erratum.md",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/actions/runs/53271685345",
+    "https://github.com/calvinjohnssr/bible-chatgpt-research/blob/main/checkpoints/CG-20261230-T5-source-preflight.json"
+  ],
+  "commits": [
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "19d281d96e14940741ad0b80a3b03ab926e1b66d"
+    },
+    {
+      "repo": "calvinjohnssr/bible-chatgpt-research",
+      "sha": "3597d4a20d57f12c587ce109f8af5f1774e1ed16"
+    },
+    {
+      "repo": "calvinjohnssr/bible",
+      "sha": "4d63bfb0fa949e987f4577c35e7345d458e39346"
+    }
+  ],
+  "status": "filed"
+}

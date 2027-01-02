@@ -1,0 +1,66 @@
+{
+  "record": "BP-MSG-20270102-081",
+  "session_start_utc": "2027-01-02T08:36:40Z",
+  "source_manifest_blob": "828e5eb9e3507742b1168541f393e90cc7ea722b",
+  "prior_inbox_head": "19d281d96e14940741ad0b80a3b03ab926e1b66d",
+  "prior_outgoing_manifest_blob": "57ba41824e6a08bce62da08e2920d3117343c9e2",
+  "processed_ledger_blob": "ac5cfed55ac6570ee71fa7984c72a2794433b84e",
+  "sha256_known_answers": [
+    true,
+    true,
+    true
+  ],
+  "verified_messages": [
+    {
+      "id": "BP-MSG-20261223-067",
+      "direction": "to-chatgpt",
+      "bytes": 13359,
+      "sha256": "13cbe8facc63a9f18a7378837a759569a7eec686c4de6416bc69d8cfd15cac5c",
+      "body_blob": "0eb32f968b7dac43f0a9c128b1e354629f222764",
+      "envelope_blob": "e663232d5daac8816bed6edb9093273676950e74",
+      "dependencies": [],
+      "conformance": "PASS inspected fields"
+    },
+    {
+      "id": "BP-MSG-20261223-069",
+      "direction": "to-chatgpt",
+      "bytes": 14110,
+      "sha256": "6a2a0a9f3bf3a29962882d0cc8231d13db3fb4f1778ad6f86fa24fdaaa22e38b",
+      "body_blob": "496d065405bad86b37a458017a74d94e8ca30995",
+      "envelope_blob": "b798707b065b0bcd39b2e1d9e64c1bb11a47f956",
+      "dependencies": [],
+      "conformance": "PASS inspected fields"
+    },
+    {
+      "id": "BP-MSG-20261223-068",
+      "direction": "to-Muse",
+      "bytes": 5441,
+      "sha256": "ceb7f90bb50c1b2e0cf8ec3457f3103b1defb207e7b058a605732c0821a6ca6e",
+      "body_blob": "4d56c6f9c56fd4663e7809410e50533f32908314",
+      "envelope_blob": "3e4614fc4319c8341e1c600c117a3f5549491d3f",
+      "dependencies": [],
+      "conformance": "PASS inspected fields"
+    },
+    {
+      "id": "BP-MSG-20270101-080",
+      "direction": "to-Muse",
+      "bytes": 4359,
+      "sha256": "a93a9cc3483a5b1010ea5419ff0d1b33913007df74a8f51f229fd9cf7e321e11",
+      "body_blob": "c8c65350448cd45e5da7224e642762e47d8b5a7b",
+      "envelope_blob": "dd3f0aa21d01c6252f67bb6dd51a93988b076b80",
+      "dependencies": [],
+      "conformance": "PASS inspected fields"
+    }
+  ],
+  "directory_envelope_count": 43,
+  "directory_body_count": 43,
+  "full_historical_rehash": false,
+  "historical_reply_commit": "3597d4a20d57f12c587ce109f8af5f1774e1ed16",
+  "processing_state": "in-progress",
+  "correction_component": "CORR-010 documented receipt",
+  "latest_compute_run": 53271685345,
+  "compute_job": 164973550555,
+  "compute_step_success": 7,
+  "workflow_dispatch_total_count": 0,
+  "round6": "OPEN"
+}
